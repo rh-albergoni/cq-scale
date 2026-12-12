@@ -1,0 +1,17 @@
+{
+  "Descricao": "PosIni=2 PosFim=5 (quantidade): inteiro /1000, decimal, I N S, lixo",
+  "Modelo": "balGenerica",
+  "PosIni": 2,
+  "PosFim": 5,
+  "SolicitarPeso": true,
+  "Respostas": [
+    "02 30 31 35 30 30 03",
+    "02 30 31 2E 35 30 03",
+    "02 30 31 2C 35 30 03",
+    "02 49 49 49 49 49 03",
+    "02 4E 4E 4E 4E 4E 03",
+    "02 53 53 53 53 53 03",
+    "02 41 42 43 44 45 03",
+    "02 30 30 30 30 30 03"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "Descricao": "19 bytes, peso nas posições 8-15",
+  "Modelo": "balLibratekWT3000IR",
+  "SolicitarPeso": true,
+  "Respostas": [
+    "53 54 2C 47 53 2C 2B 20 20 20 30 2E 32 39 38 20 20 6B 67 0D 0A",
+    "53 54 2C 47 53 2C 2B 20 20 20 30 2E 30 30 30 20 20 6B 67 0D 0A",
+    "55 53 2C 47 53 2C 2B 20 20 20 30 2E 32 39 38 20 20 6B 67",
+    "53 54 2C 47 53 2C 2D 20 20 20 30 2E 32 39 38 20 20 6B 67",
+    "7A 7A"
+  ]
+}

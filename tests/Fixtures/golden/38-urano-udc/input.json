@@ -1,0 +1,9 @@
+{
+  "Descricao": "pedido EOT (04), parser do Urano",
+  "Modelo": "balUranoUDC",
+  "SolicitarPeso": true,
+  "Respostas": [
+    "1B 42 20 2A 20 50 45 53 4F 3A 20 35 2C 31 30 6B 67 1B 45",
+    "1B 42 20 20 20 50 45 53 4F 3A 20 35 2C 31 30 6B 67 1B 45"
+  ]
+}

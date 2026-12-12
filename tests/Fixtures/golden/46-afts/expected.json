@@ -1,0 +1,35 @@
+{
+  "ModeloStr": "AFTS",
+  "Respostas": [
+    {
+      "Hex": "02 30 35 32 2E 31 30 30 03",
+      "Peso": 1.25,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 30 30 30 2E 30 30 30 03",
+      "Peso": 0.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 49 49 49 49 49 49 49 03",
+      "Peso": -1.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 4E 4E 4E 4E 4E 4E 4E 03",
+      "Peso": -2.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 53 53 53 53 53 53 53 03",
+      "Peso": -10.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 30 35",
+      "Peso": 50.0,
+      "UltimoPesoLido": 0.0
+    }
+  ]
+}

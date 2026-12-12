@@ -1,0 +1,50 @@
+<article>
+<h1>Primeira leitura</h1>
+<p class="subtitle">Um peso em poucas linhas, primeiro no simulador e depois na balança de verdade.</p>
+<p>Instale antes: veja <a href="#installation">Instalação</a>.</p>
+
+<h2 id="first-reading">No simulador</h2>
+<p>A porta <code>SIM:toledo</code> é uma Toledo de mentira, em memória. Serve para ver o fluxo sem balança nem cabo:</p>
+<div class="code"><pre data-lang="ts">import { ScaleLib } from 'cq-scale';
+
+const scale = ScaleLib.make({ model: 'toledo', port: 'SIM:toledo' });
+const reading = await scale.read();
+console.log(reading.status, reading.kgText, reading.message);
+await scale.close();</pre>
+<div class="code-out">
+  <div class="code-label">Resultado</div>
+  <pre data-lang="out">ok 1.000 Peso lido.</pre>
+</div>
+</div>
+<p>O que aconteceu:</p>
+<ul>
+<li><code>make()</code> só confere as opções. Nenhuma porta abre ali.</li>
+<li><code>read()</code> abre a porta, manda o pedido da Toledo (<code>05</code>), espera o quadro e devolve a leitura.</li>
+<li><code>close()</code> fecha a porta e libera para outro programa.</li>
+</ul>
+
+<h2 id="real-scale">Na balança</h2>
+<p>Troque a porta e confira o modelo. A velocidade e a paridade vêm do padrão do modelo (veja <a href="#models">Modelos</a>):</p>
+<div class="code"><pre data-lang="ts">const scale = ScaleLib.make({ model: 'toledo', port: 'COM3' });
+// Linux: '/dev/ttyUSB0'. Balança em rede: 'TCP:192.168.0.50:4001'</pre></div>
+
+<h2 id="handle-status">Tratando o resultado</h2>
+<p>Uma leitura que não deu certo volta como <code>status</code>, nunca como erro. Erro só vem de configuração ou de porta:</p>
+<div class="code"><pre data-lang="ts">try {
+  const reading = await scale.read();
+  if (reading.status === 'ok' &amp;&amp; reading.kg !== 0) addItem(reading.kgText);
+  else showMessage(reading.message);
+} catch (error) {
+  // PORT_BUSY, PORT_NOT_FOUND, DEPENDENCY_MISSING...
+  showMessage((error as Error).message);
+}</pre></div>
+<p>Para esperar o peso parar antes de lançar o item, use <a href="#read-stable"><code>readStable()</code></a>.</p>
+
+<div class="callout trap">
+  <span class="ico">⚠</span>
+  <div class="body">
+    <span class="t">Não abra a porta no boot do app</span>
+    <p>A serial é de um programa só. Se o app abrir a porta ao iniciar e deixar aberta, outro programa (o PDV antigo, a etiquetadora, um monitor serial) não consegue usar. Abra quando a tela de venda precisar e feche quando sair dela.</p>
+  </div>
+</div>
+</article>

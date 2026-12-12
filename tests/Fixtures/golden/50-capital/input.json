@@ -1,0 +1,12 @@
+{
+  "Descricao": "último 'E' até CR-1, estados comentados",
+  "Modelo": "balCapital",
+  "SolicitarPeso": true,
+  "Respostas": [
+    "45 20 20 31 2E 32 35 30 58 0D",
+    "45 30 30 30 2E 30 30 30 58 0D",
+    "49 20 31 2E 32 35 30 58 0D",
+    "45 2D 31 2E 32 35 30 58 0D",
+    "45"
+  ]
+}

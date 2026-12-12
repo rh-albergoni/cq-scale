@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<!-- GERADO por docs/site/build.py — nao edite aqui; edite src/pages/ e rode o build -->
+<html lang="pt-BR" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cq-scale · Documentação</title>
+<script src="assets/tailwind.js"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        bg:      'rgb(var(--c-bg) / <alpha-value>)',
+        surface: 'rgb(var(--c-surface) / <alpha-value>)',
+        panel:   'rgb(var(--c-panel) / <alpha-value>)',
+        brd:     'rgb(var(--c-border) / <alpha-value>)',
+        brds:    'rgb(var(--c-border-strong) / <alpha-value>)',
+        fg:      'rgb(var(--c-fg) / <alpha-value>)',
+        muted:   'rgb(var(--c-muted) / <alpha-value>)',
+        faint:   'rgb(var(--c-faint) / <alpha-value>)',
+        accent:  'rgb(var(--c-accent) / <alpha-value>)',
+        brand:   'rgb(var(--c-brand) / <alpha-value>)',
+        acclow:  'rgb(var(--c-accent) / 0.12)',
+        code:    'rgb(var(--c-code) / <alpha-value>)',
+        codefg:  'rgb(var(--c-code-fg) / <alpha-value>)',
+        kw:      'rgb(var(--c-kw) / <alpha-value>)',
+        str:     'rgb(var(--c-str) / <alpha-value>)',
+        num:     'rgb(var(--c-num) / <alpha-value>)',
+        com:     'rgb(var(--c-com) / <alpha-value>)',
+        idf:     'rgb(var(--c-idf) / <alpha-value>)'
+      },
+      fontFamily: {
+        sans: ['ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Inter', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'SF Mono', 'Menlo', 'Consolas', 'Liberation Mono', 'monospace']
+      },
+      maxWidth: { prose: '46rem' }
+    }
+  }
+}
+</script>
+<style type="text/tailwindcss">
+  @layer base {
+    /* Paleta do Supabase Docs: cinzas neutros e o verde da marca. */
+    :root {
+      --c-bg: 255 255 255;          /* #ffffff */
+      --c-surface: 247 247 247;     /* #f7f7f7 */
+      --c-panel: 252 252 252;       /* #fcfcfc */
+      --c-border: 230 230 230;      /* #e6e6e6 */
+      --c-border-strong: 206 206 206;
+      --c-fg: 23 23 23;             /* #171717 */
+      --c-muted: 98 98 98;
+      --c-faint: 143 143 143;
+      --c-accent: 43 138 94;        /* #2b8a5e  brand-600, legivel sobre branco */
+      --c-brand: 62 207 142;        /* #3ecf8e  brand-500 */
+      --c-code: 248 248 248;        /* bloco de codigo no tema claro */
+      --c-code-fg: 40 40 40;
+      --c-kw: 124 58 237;
+      --c-str: 21 128 61;
+      --c-num: 3 105 161;
+      --c-com: 143 143 143;
+      --c-idf: 180 83 9;
+    }
+    .dark {
+      --c-bg: 28 28 28;             /* #1c1c1c */
+      --c-surface: 36 36 36;        /* #242424 */
+      --c-panel: 23 23 23;          /* #171717 */
+      --c-border: 46 46 46;         /* #2e2e2e */
+      --c-border-strong: 62 62 62;  /* #3e3e3e */
+      --c-fg: 237 237 237;          /* #ededed */
+      --c-muted: 160 160 160;       /* #a0a0a0 */
+      --c-faint: 112 112 112;       /* #707070 */
+      --c-accent: 62 207 142;       /* #3ecf8e */
+      --c-brand: 62 207 142;
+      --c-code: 18 18 18;           /* #121212 */
+      --c-code-fg: 214 214 214;
+      --c-kw: 167 139 250;
+      --c-str: 62 207 142;
+      --c-num: 125 211 252;
+      --c-com: 112 112 112;
+      --c-idf: 251 191 36;
+    }
+    html { scroll-behavior: smooth; }
+    body { @apply bg-bg text-fg font-sans antialiased; }
+    ::selection { @apply bg-acclow; }
+    /* barras de rolagem discretas */
+    .scroll-thin::-webkit-scrollbar { @apply w-1.5 h-1.5; }
+    .scroll-thin::-webkit-scrollbar-thumb { @apply rounded-full bg-brds; }
+    .scroll-thin::-webkit-scrollbar-track { @apply bg-transparent; }
+  }
+
+  @layer components {
+    /* -------------------------------------------------- prosa */
+    article { @apply max-w-3xl; }
+    article h1 { @apply text-[1.95rem] sm:text-[2.15rem] font-semibold tracking-[-0.025em] leading-[1.15] mb-3; }
+    article > .subtitle { @apply text-[1.0625rem] leading-relaxed text-muted mb-9; }
+    article h2 { @apply text-[1.35rem] font-semibold tracking-[-0.02em] mt-12 mb-3 scroll-mt-24; }
+    article h3 { @apply text-[1.0625rem] font-semibold tracking-[-0.01em] mt-8 mb-2.5 scroll-mt-24; }
+    article h4 { @apply text-[0.94rem] font-semibold mt-6 mb-2 scroll-mt-24; }
+    article p { @apply text-[0.945rem] leading-7 mb-3.5; }
+    article ul { @apply list-disc pl-5 mb-4 text-[0.945rem] leading-7 marker:text-faint; }
+    article ol { @apply list-decimal pl-5 mb-4 text-[0.945rem] leading-7 marker:text-faint; }
+    article li { @apply my-1; }
+    article a { @apply text-accent underline decoration-accent/35 underline-offset-[3px] hover:decoration-accent; }
+    article strong { @apply font-semibold text-fg; }
+    article hr { @apply my-10 border-brd; }
+    article :not(pre) > code {
+      @apply font-mono text-[0.84em] px-1 py-px rounded border border-brd bg-surface text-fg whitespace-nowrap;
+    }
+
+    /* -------------------------------------------------- código */
+    .code { @apply relative mb-5 overflow-hidden rounded-lg border border-brd bg-code; }
+    .code-head { @apply flex h-9 items-center gap-2 border-b border-brd bg-surface/60 pl-3.5 pr-2; }
+    .code-lang { @apply font-mono text-[0.66rem] uppercase tracking-[0.08em] text-faint; }
+    .code pre { @apply m-0 overflow-x-auto px-4 py-3.5 font-mono text-[0.795rem] leading-[1.65] text-codefg; }
+    .code pre::-webkit-scrollbar { @apply h-2; }
+    .code pre::-webkit-scrollbar-thumb { @apply rounded bg-brds; }
+    .code-out { @apply border-t border-brd bg-surface/40; }
+    .code-label { @apply px-4 pt-2 font-mono text-[0.63rem] uppercase tracking-[0.09em] text-faint; }
+    .code-out pre { @apply pt-1 text-[0.77rem]; }
+    .code-note { @apply m-0 px-4 pb-3 font-mono text-[0.72rem] leading-relaxed text-faint; }
+
+    .copy { @apply ml-auto grid h-6 w-6 place-items-center rounded-md text-faint hover:bg-surface hover:text-fg; }
+    .copy svg { @apply h-3.5 w-3.5; }
+    .copy.done { @apply text-brand; }
+
+    /* realce */
+    .t-kw  { @apply text-kw; }
+    .t-str { @apply text-str; }
+    .t-com { @apply italic text-com; }
+    .t-num { @apply text-num; }
+    .t-id  { @apply text-idf; }
+    .t-ph  { @apply font-semibold text-accent; }
+
+    /* -------------------------------------------------- avisos */
+    .callout { @apply mb-5 flex gap-3 rounded-lg border border-brd border-l-[3px] bg-surface px-4 py-3.5 text-[0.9rem]; }
+    .callout .ico { @apply shrink-0 text-[0.95rem] leading-6; }
+    .callout .body { @apply min-w-0; }
+    .callout .body > :last-child { @apply mb-0; }
+    .callout .t { @apply mb-0.5 block text-[0.82rem] font-semibold; }
+    .callout p { @apply text-[0.9rem] leading-6 mb-2; }
+    .callout .code { @apply mt-2.5 mb-0; }
+    .callout.note { @apply border-l-sky-500/70; }
+    .callout.note .t { @apply text-sky-500 dark:text-sky-300; }
+    .callout.warn { @apply border-l-orange-500; }
+    .callout.warn .t { @apply text-orange-600 dark:text-orange-400; }
+    .callout.trap { @apply border-l-amber-500; }
+    .callout.trap .t { @apply text-amber-600 dark:text-amber-400; }
+
+    /* -------------------------------------------------- tabelas */
+    .table-wrap { @apply mb-5 overflow-x-auto rounded-lg border border-brd scroll-thin; }
+    .table-wrap table { @apply w-full border-collapse text-[0.86rem]; }
+    .table-wrap th {
+      @apply border-b border-brd bg-surface px-3.5 py-2.5 text-left align-top
+             text-[0.7rem] font-bold uppercase tracking-[0.06em] text-faint whitespace-nowrap;
+    }
+    .table-wrap td { @apply border-b border-brd/60 px-3.5 py-2.5 text-left align-top leading-6; }
+    .table-wrap tbody tr:last-child td { @apply border-b-0; }
+    .table-wrap tbody tr:hover { @apply bg-surface; }
+    .table-wrap td code { @apply whitespace-pre-wrap; }
+    table.api td:first-child { @apply w-[46%]; }
+    table.api td:first-child code { @apply border-0 bg-transparent p-0 font-mono text-[0.78rem] text-fg; }
+    .yes { @apply font-semibold text-emerald-600 dark:text-emerald-400; }
+    .no { @apply text-faint; }
+    tr.flash { animation: flash 1.8s ease-out; }
+    @keyframes flash { 0%, 30% { background: rgb(var(--c-accent) / .14); } 100% { background: transparent; } }
+
+    /* -------------------------------------------------- blocos */
+    .badges { @apply mb-7 flex flex-wrap gap-1.5; }
+    .badge { @apply rounded-full border border-brd bg-surface px-2.5 py-0.5 font-mono text-[0.72rem] text-muted; }
+    .badge b { @apply font-semibold text-fg; }
+
+    .cards { @apply mb-6 grid gap-3 sm:grid-cols-2; }
+    .card { @apply block rounded-lg border border-brd bg-surface px-4 py-3.5 no-underline; }
+    a.card { @apply hover:border-accent/60; }
+    .card h4 { @apply mt-0 mb-1 text-[0.92rem] font-semibold; }
+    .card p { @apply mb-0 text-[0.85rem] leading-6 text-muted; }
+
+    /* -------------------------------------------------- navegação */
+    .nav-sec { @apply mb-6; }
+    .nav-sec h4 { @apply mb-1.5 px-2.5 text-[0.68rem] font-bold uppercase tracking-[0.09em] text-faint; }
+    .nav-link {
+      @apply block rounded-md border-l-2 border-transparent px-2.5 py-1 text-[0.845rem]
+             leading-snug text-muted no-underline hover:bg-surface hover:text-fg;
+    }
+    .nav-link.active { @apply border-l-accent bg-acclow font-semibold text-accent; }
+
+    .toc-link { @apply block border-l border-brd px-3 py-1 text-[0.79rem] leading-snug text-muted no-underline hover:text-fg; }
+    .toc-link.lvl3 { @apply pl-6 text-[0.765rem]; }
+    .toc-link.active { @apply border-l-accent font-semibold text-accent; }
+
+    .pager { @apply mt-14 grid gap-3 border-t border-brd pt-6 sm:grid-cols-2; }
+    .pager-link { @apply rounded-lg border border-brd px-4 py-3 no-underline hover:border-accent/60 hover:bg-surface; }
+    .pager-link .dir { @apply block text-[0.74rem] text-faint; }
+    .pager-link .ttl { @apply text-[0.9rem] font-semibold text-accent; }
+    .pager-link.next { @apply sm:text-right; }
+
+    .hit { @apply flex items-baseline gap-2.5 border-b border-brd/70 border-l-2 border-l-transparent px-4 py-2 no-underline; }
+    .hit:last-child { @apply border-b-0; }
+    .hit:hover, .hit.sel { @apply border-l-accent bg-acclow; }
+    .hit-label { @apply min-w-0 break-words text-[0.86rem] text-fg; }
+    .hit-label.mono { @apply font-mono text-[0.78rem]; }
+    .hit-ctx { @apply ml-auto shrink-0 text-[0.72rem] text-faint; }
+
+    .kbd { @apply rounded border border-brd bg-surface px-1.5 py-px font-mono text-[0.68rem] leading-normal text-faint; }
+    .icon-btn { @apply grid h-[34px] w-[34px] place-items-center rounded-md border border-transparent text-muted hover:border-brd hover:bg-surface hover:text-fg; }
+  }
+</style>
+</head>
+
+<body class="min-h-screen">
+
+<!-- ================================================================
+     Topbar
+     ================================================================ -->
+<header class="fixed inset-x-0 top-0 z-50 flex h-14 items-center gap-3 border-b border-brd bg-bg/85 px-3 backdrop-blur-md sm:px-5">
+  <button id="menu-btn" class="icon-btn lg:hidden" aria-label="Abrir menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-[18px] w-[18px]"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+
+  <a href="#introduction" class="flex shrink-0 items-center gap-2.5 no-underline">
+    <span class="grid h-7 w-7 place-items-center rounded-lg bg-brand text-[0.8rem] font-extrabold tracking-tight text-neutral-900">Cq</span>
+    <span class="hidden text-[1.02rem] font-semibold tracking-tight text-fg sm:inline">cq-scale</span>
+    <span class="hidden h-4 w-px bg-brd md:inline-block"></span>
+    <span class="hidden text-[0.72rem] uppercase tracking-[0.12em] text-faint md:inline">Docs</span>
+  </a>
+
+  <button id="search-btn"
+    class="mx-auto flex h-[34px] w-full max-w-md items-center gap-2 rounded-lg border border-brd bg-surface px-2.5 text-left text-[0.84rem] text-faint hover:border-brds hover:text-muted">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-[15px] w-[15px] shrink-0"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <span class="hidden sm:inline">Buscar na documentação…</span>
+    <span class="kbd ml-auto hidden sm:inline-block">Ctrl K</span>
+  </button>
+
+  <a href="https://github.com/rh-albergoni/cq-scale" rel="noreferrer" class="icon-btn shrink-0" aria-label="Repositório no GitHub" title="Repositório no GitHub">
+    <svg viewBox="0 0 24 24" fill="currentColor" class="h-[17px] w-[17px]"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+  </a>
+
+  <button id="theme-btn" class="icon-btn shrink-0" aria-label="Alternar tema" title="Alternar tema">
+    <svg class="hidden h-[17px] w-[17px] dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+    <svg class="h-[17px] w-[17px] dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+  </button>
+</header>
+
+<div id="scrim" class="fixed inset-0 top-14 z-40 hidden bg-black/50 lg:hidden"></div>
+
+<!-- ================================================================
+     Layout
+     ================================================================ -->
+<div class="mx-auto flex max-w-[1600px] pt-14">
+
+  <nav id="sidebar"
+    class="scroll-thin fixed bottom-0 left-0 top-14 z-40 w-[17.5rem] -translate-x-full overflow-y-auto border-r border-brd bg-panel px-3 py-5 transition-transform duration-200
+           lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:translate-x-0"></nav>
+
+  <main class="min-w-0 flex-1 px-4 pb-24 pt-6 sm:px-7 sm:pt-8 lg:px-10 xl:px-14">
+    <div id="crumb" class="mb-3 flex flex-wrap gap-x-2 text-[0.76rem] text-faint"></div>
+
+    <div id="toc-inline-box" class="mb-7 xl:hidden">
+      <details class="rounded-lg border border-brd bg-surface px-3.5 py-2.5">
+        <summary class="cursor-pointer list-none text-[0.82rem] font-semibold text-muted marker:content-none">
+          <span class="text-faint">▸</span> Nesta página
+        </summary>
+        <div id="toc-inline" class="mt-2"></div>
+      </details>
+    </div>
+
+<section class="page hidden" id="introduction">
+<article>
+<h1>O que é</h1>
+<p class="subtitle">Um pacote TypeScript que pede o peso para a balança do checkout e devolve uma leitura tipada.</p>
+
+<h2 id="introduction__what-it-does">O que o pacote faz</h2>
+<p>O <code>cq-scale</code> conversa com 40 modelos de balança pela serial ou pela rede. Ele manda o pedido do modelo, junta os bytes da resposta, interpreta o quadro e devolve um <a href="#weight-reading"><code>WeightReading</code></a>:</p>
+<div class="code"><pre data-lang="out">{ status: 'ok', kg: 1.25, kgText: '1.250', message: 'Peso lido.', ... }</pre></div>
+<ul>
+<li><code>status</code> diz o que aconteceu: <code>ok</code>, <code>unstable</code>, <code>negative</code>, <code>overload</code>, <code>not-ready</code>, <code>no-response</code> ou <code>invalid</code>.</li>
+<li><code>kgText</code> é o número exatamente como a balança mandou. Nada de arredondar.</li>
+<li><code>message</code> é o texto em pt-BR para mostrar ao operador.</li>
+</ul>
+<p>Além da leitura simples, o pacote traz <a href="#read-stable">leitura estável</a>, <a href="#watch">monitor</a>, fila por porta, <a href="#self-checkout">preço por quilo</a> e um <a href="#simulator">simulador</a> para testar sem balança.</p>
+
+<h2 id="introduction__what-it-does-not">O que o pacote não faz</h2>
+<ul>
+<li><strong>Não decide regra de venda.</strong> Peso abaixo do mínimo, produto pesável, o que fazer com instável: quem decide é o app.</li>
+<li><strong>Não tira média nem "estabiliza" número.</strong> Uma média de 1,240 e 1,260 dá um peso que a balança nunca mostrou. Para esperar o peso parar existe o <code>readStable</code>, que compara leituras iguais.</li>
+<li><strong>Não abre porta sozinho.</strong> Nada acontece no <code>import</code> nem no <code>make()</code>. A porta abre no <code>open()</code> ou na primeira leitura.</li>
+<li><strong>Não conhece nenhum app.</strong> Nada de Electron, variável de ambiente ou arquivo de configuração. Tudo chega pelas opções.</li>
+</ul>
+
+<h2 id="introduction__who-decides">Quem decide o quê</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Pacote</th><th>App</th></tr></thead>
+<tbody>
+<tr><td>Formato do pedido e do quadro de cada modelo</td><td>Qual modelo e qual porta usar</td></tr>
+<tr><td>Classificar a leitura (<code>status</code>)</td><td>O que fazer com cada <code>status</code></td></tr>
+<tr><td>Marcar <code>belowMin</code> quando o peso fica abaixo de <code>minKg</code></td><td>Bloquear ou não a venda</td></tr>
+<tr><td>Uma leitura por vez em cada porta</td><td>Quando abrir e quando fechar a porta</td></tr>
+<tr><td>Mensagem pt-BR padrão</td><td>Trocar o texto, se quiser</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="introduction__entries">Duas entradas</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Entrada</th><th>O que tem</th><th>Onde roda</th></tr></thead>
+<tbody>
+<tr><td><code>cq-scale</code></td><td>Tudo: <code>ScaleLib</code>, sessão, transportes, <code>listPorts</code> e o que a outra entrada tem</td><td>Node 20+ e processo principal do Electron</td></tr>
+<tr><td><code>cq-scale/protocol</code></td><td>Só a parte pura: modelos, pedido, quadro, intérprete, simulador de respostas, mensagens e erros</td><td>Qualquer JavaScript (navegador, worker)</td></tr>
+</tbody>
+</table>
+</div>
+<p>No PDV com Electron use só <code>cq-scale</code>. A entrada pura existe para quem precisa interpretar bytes sem Node. Veja <a href="#protocol-entry">Entrada protocol</a>.</p>
+</article>
+</section>
+
+<section class="page hidden" id="installation">
+<article>
+<h1>Instalação</h1>
+<p class="subtitle">Direto do GitHub, por versão. O <code>serialport</code> você instala à parte.</p>
+
+<h2 id="installation__install">Instalando</h2>
+<p>O pacote não está no npm. Instale do repositório, pedindo a faixa de versão:</p>
+<div class="code"><pre data-lang="sh">npm install github:rh-albergoni/cq-scale#semver:^1.0.0</pre></div>
+<div class="callout warn">
+  <span class="ico">!</span>
+  <div class="body">
+    <span class="t">Disponível a partir da v1.0.0</span>
+    <p>A faixa <code>^1.0.0</code> só funciona depois que a versão 1.0.0 for publicada no repositório. Hoje o pacote ainda está em 0.0.0.</p>
+  </div>
+</div>
+<p>No <code>package.json</code> do app fica assim:</p>
+<div class="code"><pre data-lang="json">"dependencies": {
+  "cq-scale": "github:rh-albergoni/cq-scale#semver:^1.0.0",
+  "serialport": "^13.0.0"
+}</pre></div>
+<p>O repositório é privado. Na sua máquina e no CI, o git precisa de credencial do GitHub. O jeito mais simples é o <code>gh</code>:</p>
+<div class="code"><pre data-lang="sh">gh auth login
+gh auth setup-git</pre></div>
+<p>Para pegar uma versão nova dentro da faixa, rode <code>npm update cq-scale</code> e comite o <code>package-lock.json</code>.</p>
+
+<h2 id="installation__requirements">Requisitos</h2>
+<ul>
+<li>Node 20 ou mais novo, ou o processo principal do Electron.</li>
+<li>Funciona com <code>import</code> e com <code>require</code>. Os tipos do TypeScript já vêm junto.</li>
+</ul>
+
+<h2 id="installation__serialport">O pacote serialport</h2>
+<p>O <code>cq-scale</code> não tem dependência de produção. A porta serial usa o <code>serialport</code> (versão 12 ou 13), que você instala no app:</p>
+<div class="code"><pre data-lang="sh">npm install serialport</pre></div>
+<p>Ele só é carregado na hora em que uma porta serial abre ou quando você chama <code>listPorts()</code>. Balança pela rede (<code>TCP:</code>) e o simulador (<code>SIM:</code>) não precisam dele. Se faltar, a abertura falha com <code>DEPENDENCY_MISSING</code> e a mensagem já diz o que instalar:</p>
+<div class="code"><pre data-lang="out">Falta o pacote serialport para usar a porta serial. Instale com npm install serialport.</pre></div>
+
+<h2 id="installation__electron">No Electron</h2>
+<p>O <code>serialport</code> traz um binário nativo (<code>.node</code>, dentro de <code>@serialport/bindings-cpp</code>) que o sistema precisa abrir do disco. Ele não pode ficar dentro do <code>app.asar</code>. No electron-builder:</p>
+<div class="code"><pre data-lang="json">"build": {
+  "asarUnpack": ["**/node_modules/@serialport/**"]
+}</pre></div>
+<p>Deixe <code>cq-scale</code> e <code>serialport</code> fora do bundle do processo principal. O pacote carrega o <code>serialport</code> com <code>import()</code> só na hora do uso, e o bundler não segue esse caminho. Se o bundler for obrigatório, carregue você mesmo e passe em <code>deps</code>:</p>
+<div class="code"><pre data-lang="ts">import * as serialport from 'serialport';
+import { ScaleLib } from 'cq-scale';
+
+const scale = ScaleLib.make({ model: 'toledo', port: 'COM3', deps: { serialport } });</pre></div>
+<p>O que vem em <code>deps</code> ganha do <code>import()</code> do pacote. Problemas comuns estão em <a href="#dependency-missing">serialport no Electron</a>.</p>
+</article>
+</section>
+
+<section class="page hidden" id="quick-start">
+<article>
+<h1>Primeira leitura</h1>
+<p class="subtitle">Um peso em poucas linhas, primeiro no simulador e depois na balança de verdade.</p>
+<p>Instale antes: veja <a href="#installation">Instalação</a>.</p>
+
+<h2 id="quick-start__first-reading">No simulador</h2>
+<p>A porta <code>SIM:toledo</code> é uma Toledo de mentira, em memória. Serve para ver o fluxo sem balança nem cabo:</p>
+<div class="code"><pre data-lang="ts">import { ScaleLib } from 'cq-scale';
+
+const scale = ScaleLib.make({ model: 'toledo', port: 'SIM:toledo' });
+const reading = await scale.read();
+console.log(reading.status, reading.kgText, reading.message);
+await scale.close();</pre>
+<div class="code-out">
+  <div class="code-label">Resultado</div>
+  <pre data-lang="out">ok 1.000 Peso lido.</pre>
+</div>
+</div>
+<p>O que aconteceu:</p>
+<ul>
+<li><code>make()</code> só confere as opções. Nenhuma porta abre ali.</li>
+<li><code>read()</code> abre a porta, manda o pedido da Toledo (<code>05</code>), espera o quadro e devolve a leitura.</li>
+<li><code>close()</code> fecha a porta e libera para outro programa.</li>
+</ul>
+
+<h2 id="quick-start__real-scale">Na balança</h2>
+<p>Troque a porta e confira o modelo. A velocidade e a paridade vêm do padrão do modelo (veja <a href="#models">Modelos</a>):</p>
+<div class="code"><pre data-lang="ts">const scale = ScaleLib.make({ model: 'toledo', port: 'COM3' });
+// Linux: '/dev/ttyUSB0'. Balança em rede: 'TCP:192.168.0.50:4001'</pre></div>
+
+<h2 id="quick-start__handle-status">Tratando o resultado</h2>
+<p>Uma leitura que não deu certo volta como <code>status</code>, nunca como erro. Erro só vem de configuração ou de porta:</p>
+<div class="code"><pre data-lang="ts">try {
+  const reading = await scale.read();
+  if (reading.status === 'ok' &amp;&amp; reading.kg !== 0) addItem(reading.kgText);
+  else showMessage(reading.message);
+} catch (error) {
+  // PORT_BUSY, PORT_NOT_FOUND, DEPENDENCY_MISSING...
+  showMessage((error as Error).message);
+}</pre></div>
+<p>Para esperar o peso parar antes de lançar o item, use <a href="#read-stable"><code>readStable()</code></a>.</p>
+
+<div class="callout trap">
+  <span class="ico">⚠</span>
+  <div class="body">
+    <span class="t">Não abra a porta no boot do app</span>
+    <p>A serial é de um programa só. Se o app abrir a porta ao iniciar e deixar aberta, outro programa (o PDV antigo, a etiquetadora, um monitor serial) não consegue usar. Abra quando a tela de venda precisar e feche quando sair dela.</p>
+  </div>
+</div>
+</article>
+</section>
+
+<section class="page hidden" id="read">
+<article>
+<h1>Ler o peso</h1>
+<p class="subtitle"><code>read()</code> faz um pedido e devolve um quadro. Não repete, não espera estabilizar.</p>
+
+<h2 id="read__read">Uma leitura</h2>
+<div class="code"><pre data-lang="ts">const reading = await scale.read();
+console.log(reading.status, reading.kgText);</pre></div>
+<p>A cada chamada a sessão:</p>
+<ol>
+<li>abre a porta, se ainda não estiver aberta (e reabre uma vez se ela caiu),</li>
+<li>descarta o que estava esperando na porta, para não ler um peso velho (a Toledo 2090 não descarta),</li>
+<li>manda o pedido do modelo (balança contínua não recebe pedido, a sessão só escuta),</li>
+<li>espera o quadro completo ou o tempo de leitura acabar (<code>timeouts.readMs</code>, padrão 1000 ms),</li>
+<li>interpreta e devolve o <a href="#weight-reading"><code>WeightReading</code></a>.</li>
+</ol>
+
+<h2 id="read__never-throws">Leitura ruim não é erro</h2>
+<p>Balança desligada, cabo solto ou resposta estranha voltam como <code>status</code>, com a mensagem para o operador:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Situação</th><th><code>status</code></th></tr></thead>
+<tbody>
+<tr><td>Nenhum byte chegou no tempo</td><td><code>no-response</code></td></tr>
+<tr><td>Chegaram bytes, mas não são um quadro do modelo</td><td><code>invalid</code></td></tr>
+<tr><td>Peso mexendo</td><td><code>unstable</code></td></tr>
+<tr><td>Prato vazio</td><td><code>ok</code> com <code>kg: 0</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Exceção só sai quando o problema é de configuração ou de porta (<code>PORT_BUSY</code>, <code>PORT_NOT_FOUND</code>, <code>DEPENDENCY_MISSING</code>). Veja <a href="#errors">Erros</a>.</p>
+
+<h2 id="read__open-close">Abrir e fechar</h2>
+<p><code>open()</code> é opcional. Use quando quiser saber logo se a porta existe e está livre, antes da primeira leitura. Chamar de novo com a porta aberta não faz nada.</p>
+<div class="code"><pre data-lang="ts">await scale.open();   // abre agora, erro de porta sobe aqui
+// ... leituras ...
+await scale.close();  // fecha e cancela o que estiver rodando</pre></div>
+<p><code>status()</code> mostra o estado da sessão sem tocar na porta:</p>
+<div class="code"><pre data-lang="out">{ open: false, alive: true, lastReadingAt: 1796937296754, port: 'SIM:toledo', model: 'toledo' }</pre></div>
+<p><code>alive</code> diz se a última leitura recebeu pelo menos um byte. Serve para um indicador de "balança conectada" na tela.</p>
+
+<h2 id="read__queue">Uma leitura por vez em cada porta</h2>
+<p>Duas sessões na mesma porta, ou um <code>read()</code> e um <code>watch()</code> juntos, nunca leem ao mesmo tempo. Cada pedido espera a sua vez numa fila por porta. Assim a resposta de um não cai no outro.</p>
+</article>
+</section>
+
+<section class="page hidden" id="read-stable">
+<article>
+<h1>Leitura estável</h1>
+<p class="subtitle"><code>readStable()</code> lê até o peso parar. É o que o PDV usa para lançar um item pesável.</p>
+
+<h2 id="read-stable__usage">Usando</h2>
+<div class="code"><pre data-lang="ts">const reading = await scale.readStable({ samples: 2, timeoutMs: 8000 });
+if (reading.status === 'ok' &amp;&amp; reading.kg !== 0) addItem(reading.kgText);
+else showMessage(reading.message);</pre></div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Opção</th><th>Padrão</th><th>O que faz</th></tr></thead>
+<tbody>
+<tr><td><code>samples</code></td><td>2</td><td>Quantas leituras <code>ok</code> seguidas com o mesmo <code>kgText</code> contam como estável. <code>1</code> = a primeira <code>ok</code> com peso.</td></tr>
+<tr><td><code>timeoutMs</code></td><td>8000</td><td>Tempo total. Quando acaba, volta a última leitura.</td></tr>
+<tr><td><code>signal</code></td><td>nenhum</td><td><code>AbortSignal</code> para cancelar. Veja <a href="#cancel">Cancelar</a>.</td></tr>
+</tbody>
+</table>
+</div>
+<p><code>samples</code> e <code>timeoutMs</code> têm que ser inteiros maiores que zero. Outro valor dá <code>INVALID_CONFIG</code>.</p>
+
+<h2 id="read-stable__when-it-stops">Quando para</h2>
+<p>A sessão lê de novo enquanto nenhuma regra abaixo mandar parar:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Leitura</th><th>O que acontece</th></tr></thead>
+<tbody>
+<tr><td><code>ok</code> com peso, igual à anterior</td><td>Conta mais uma. Chegou em <code>samples</code>, para e devolve.</td></tr>
+<tr><td><code>ok</code> com peso, diferente da anterior</td><td>Recomeça a contagem a partir desta.</td></tr>
+<tr><td><code>ok</code> com 0 kg</td><td>Zera a contagem e segue. Prato vazio, espera alguém pôr o produto.</td></tr>
+<tr><td><code>unstable</code>, <code>not-ready</code> ou <code>invalid</code></td><td>Zera a contagem e segue.</td></tr>
+<tr><td><code>negative</code> ou <code>overload</code></td><td>Para na hora e devolve. Esperar não resolve, o operador precisa agir.</td></tr>
+<tr><td><code>no-response</code> duas vezes seguidas</td><td>Para e devolve. Uma falta pode ser ruído, duas seguidas é balança desligada ou cabo solto.</td></tr>
+<tr><td>Acabou o <code>timeoutMs</code></td><td>Devolve a última leitura, seja qual for o <code>status</code>.</td></tr>
+<tr><td><code>signal</code> abortado ou <code>close()</code></td><td>Lança <code>CANCELLED</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout trap">
+  <span class="ico">⚠</span>
+  <div class="body">
+    <span class="t">Confira o status do que voltou</span>
+    <p>Quando o tempo acaba, a leitura devolvida pode ser <code>unstable</code> ou <code>ok</code> com 0 kg. O <code>readStable</code> não lança por isso. Só lance o item com <code>status === 'ok'</code> e peso maior que zero.</p>
+  </div>
+</div>
+
+<h2 id="read-stable__why-equal">Por que leituras iguais e não média</h2>
+<p>Comparar o <code>kgText</code> garante que o peso lançado é um que a balança mostrou de verdade. Uma média de 1,240 e 1,260 dá 1,250, um número que o visor nunca exibiu e que o cliente não consegue conferir. Por isso o pacote nunca arredonda nem tira média.</p>
+</article>
+</section>
+
+<section class="page hidden" id="watch">
+<article>
+<h1>Monitorar</h1>
+<p class="subtitle"><code>watch()</code> chama uma função a cada leitura até você parar. Bom para mostrar o peso ao vivo na tela.</p>
+
+<h2 id="watch__usage">Usando</h2>
+<div class="code"><pre data-lang="ts">const stop = scale.watch((reading) =&gt; {
+  showWeight(reading.status === 'ok' ? reading.kgText : reading.message);
+}, { intervalMs: 300 });
+
+// ao sair da tela
+stop();</pre></div>
+<ul>
+<li>Balança sob demanda: a sessão pede o peso, espera a resposta e pede de novo depois de <code>intervalMs</code> (padrão 300 ms).</li>
+<li>Balança contínua: a sessão só escuta e entrega um quadro atrás do outro. O <code>intervalMs</code> não vale para ela.</li>
+<li><code>stop()</code> para o monitor e cancela a leitura em andamento. <code>close()</code> também para todos os monitores da sessão.</li>
+</ul>
+
+<h2 id="watch__errors">Erros não param o monitor</h2>
+<p>Se a porta cair (cabo puxado), o erro vai para o <code>logger</code> como <code>watch.error</code> e o monitor tenta de novo no próximo intervalo. Quando o cabo volta, as leituras voltam sozinhas. Se a sua função lançar erro, ele também vai para o log e o monitor segue.</p>
+<p>Para saber que a balança sumiu, olhe o <code>status</code> da leitura (<code>no-response</code>) ou o <code>alive</code> de <code>scale.status()</code>.</p>
+
+<h2 id="watch__queue">Monitor e leitura juntos</h2>
+<p>Cada leitura do monitor espera a sua vez na fila da porta. Um <code>readStable()</code> chamado com o monitor ligado funciona, os pedidos se revezam. Se o monitor é só para a tela, pare ele antes de um <code>readStable()</code> longo para não dividir a porta à toa.</p>
+</article>
+</section>
+
+<section class="page hidden" id="self-checkout">
+<article>
+<h1>Preço/kg e Self-Checkout</h1>
+<p class="subtitle">Mostrar o preço no visor, tarar, zerar e ligar o display. Só nos modelos que aceitam.</p>
+
+<h2 id="self-checkout__which-models">Quais modelos</h2>
+<p>Hoje Toledo e Ramuza. A coluna Recursos de <a href="#models">Modelos</a> diz o que cada um aceita. No app, consulte <code>features</code> antes de mostrar o botão:</p>
+<div class="code"><pre data-lang="ts">const info = ScaleLib.models().find((m) =&gt; m.model === 'toledo');
+info?.features; // { pricePerKg: true, tare: true, zero: true, display: true }</pre></div>
+<p>Chamar num modelo que não aceita lança <code>NOT_SUPPORTED</code>:</p>
+<div class="code"><pre data-lang="out">A balança Filizola não aceita preço por quilo.</pre></div>
+
+<h2 id="self-checkout__price-per-kg">Preço por quilo</h2>
+<div class="code"><pre data-lang="ts">const accepted = await scale.sendPricePerKg(9.99);</pre></div>
+<p>Volta <code>true</code> só quando a balança responde exatamente com ACK no tempo. Qualquer outra resposta, ou nenhuma, dá <code>false</code>. Aceita <code>signal</code> como a leitura.</p>
+<p>O quadro tem 6 dígitos de centavos. No perfil <code>recommended</code>, preço acima de 9.999,99 dá <code>INVALID_CONFIG</code> antes de escrever na porta (correção FIX-04). Preço negativo ou que não é número dá <code>INVALID_CONFIG</code> em qualquer perfil.</p>
+
+<h2 id="self-checkout__tare-zero-display">Tara, zero e display</h2>
+<div class="code"><pre data-lang="ts">await scale.tare();     // liga ou desliga a tara
+await scale.zero();     // zera a balança
+await scale.display();  // liga ou desliga o display</pre></div>
+<p>Os três mandam o comando e não leem resposta. O mesmo comando de tara e de display liga e desliga, então o app precisa saber em que estado deixou. Eles entram na fila da porta como uma leitura.</p>
+</article>
+</section>
+
+<section class="page hidden" id="simulator">
+<article>
+<h1>Simulador</h1>
+<p class="subtitle">Uma balança em memória para testar o app e a tela sem hardware.</p>
+
+<h2 id="simulator__sim-port">A porta SIM:</h2>
+<p>Qualquer modelo vira simulado com a porta <code>SIM:&lt;modelo&gt;</code>. Ela responde ao pedido do modelo com o quadro que a balança mandaria:</p>
+<div class="code"><pre data-lang="ts">const scale = ScaleLib.make({ model: 'toledo', port: 'SIM:toledo' });
+
+scale.simulator?.setScenario({ kg: 1.25 });
+console.log((await scale.read()).kgText);
+
+scale.simulator?.setScenario({ state: 'unstable' });
+console.log((await scale.read()).status);</pre>
+<div class="code-out">
+  <div class="code-label">Resultado</div>
+  <pre data-lang="out">1.250
+unstable</pre>
+</div>
+</div>
+<p>Sem cenário, o simulador responde 1 kg estável. Modelo que não existe dá <code>PORT_INVALID</code>. <code>scale.simulator</code> é <code>null</code> quando a porta não é simulada.</p>
+
+<h2 id="simulator__scenarios">Cenários</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Cenário</th><th>O que a balança faz</th></tr></thead>
+<tbody>
+<tr><td><code>{ kg: 1.25 }</code></td><td>Peso estável. <code>kg</code> é sempre 0 ou mais.</td></tr>
+<tr><td><code>{ state: 'unstable' }</code></td><td>Também <code>'negative'</code>, <code>'overload'</code> e <code>'not-ready'</code>. Aceita <code>kg</code> quando o quadro leva peso junto.</td></tr>
+<tr><td><code>{ partial: true }</code></td><td>Manda só um pedaço do quadro.</td></tr>
+<tr><td><code>{ garbage: true }</code></td><td>Manda bytes que não são quadro (dá <code>invalid</code>).</td></tr>
+<tr><td><code>{ silent: true }</code></td><td>Não responde (dá <code>no-response</code>).</td></tr>
+</tbody>
+</table>
+</div>
+<p>O cenário vale a partir da próxima resposta. Um estado que o modelo não tem lança <code>NOT_SUPPORTED</code> no <code>setScenario</code>, não na leitura. Peso com mais casas do que o modelo mostra dá <code>INVALID_CONFIG</code> (o simulador não arredonda).</p>
+
+<h2 id="simulator__realistic">Mais parecido com a porta real</h2>
+<p>Pela opção <code>transport</code> você monta o <code>SimulatorTransport</code> com atraso e resposta em pedaços:</p>
+<div class="code"><pre data-lang="ts">import { ScaleLib, SimulatorTransport } from 'cq-scale';
+
+const transport = new SimulatorTransport('toledo', { scenario: { kg: 2 }, delayMs: 30, split: 3 });
+const scale = ScaleLib.make({ model: 'toledo', transport });</pre></div>
+<p><code>delayMs</code> espera antes de responder e <code>split</code> manda a resposta em N pedaços. Uma balança contínua simulada manda um quadro a cada 100 ms enquanto a porta está aberta. Preço por quilo num Self-Checkout simulado recebe ACK.</p>
+
+<h2 id="simulator__responder">Só os bytes</h2>
+<p><code>ScaleResponder</code> (também na entrada <code>cq-scale/protocol</code>) devolve os bytes da resposta sem sessão nem porta. Bom para teste unitário do seu parser de tela ou de log:</p>
+<div class="code"><pre data-lang="ts">import { ScaleResponder } from 'cq-scale/protocol';
+
+ScaleResponder.for('toledo').respond({ kg: 1.25 });</pre>
+<div class="code-out">
+  <div class="code-label">Resultado (hex)</div>
+  <pre data-lang="out">02 30 31 32 35 30 03</pre>
+</div>
+</div>
+</article>
+</section>
+
+<section class="page hidden" id="list-ports">
+<article>
+<h1>Listar portas</h1>
+<p class="subtitle"><code>ScaleLib.listPorts()</code> devolve as portas seriais que o sistema vê, para montar o seletor de porta.</p>
+
+<h2 id="list-ports__usage">Usando</h2>
+<div class="code"><pre data-lang="ts">const ports = await ScaleLib.listPorts();
+// [{ path: 'COM3', manufacturer: 'wch.cn', vendorId: '1A86', productId: '7523', friendlyName: 'USB-SERIAL CH340 (COM3)' }]</pre></div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Campo</th><th>O que é</th></tr></thead>
+<tbody>
+<tr><td><code>path</code></td><td>O que vai em <code>port</code> (<code>COM3</code>, <code>/dev/ttyUSB0</code>).</td></tr>
+<tr><td><code>manufacturer</code>, <code>vendorId</code>, <code>productId</code></td><td>Ajudam a reconhecer o adaptador USB.</td></tr>
+<tr><td><code>friendlyName</code></td><td>Nome do Windows, o mais fácil de o operador reconhecer.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Campo que o sistema não informa vem <code>undefined</code>. Os valores do exemplo variam com o adaptador e o sistema.</p>
+
+<h2 id="list-ports__never-opens">Não abre nenhuma porta</h2>
+<p>Listar não abre porta. Abrir só para "testar" tiraria a porta de outro programa que estivesse usando. Para testar a balança, faça uma leitura com o modelo escolhido.</p>
+<p>Portas de rede (<code>TCP:</code>) não aparecem na lista. Precisa do <code>serialport</code> instalado, ou passe em <code>deps</code>:</p>
+<div class="code"><pre data-lang="ts">await ScaleLib.listPorts({ deps: { serialport } });</pre></div>
+</article>
+</section>
+
+<section class="page hidden" id="probe-models">
+<article>
+<h1>Descobrir o modelo</h1>
+<p class="subtitle"><code>probeModels()</code> diz quais modelos entendem uma resposta copiada da porta. Não manda nada para a balança.</p>
+
+<h2 id="probe-models__usage">Usando</h2>
+<p>Pegue os bytes que a balança mandou (do <code>logger</code>, de um monitor serial ou do <code>raw</code> de uma leitura) e pergunte quem lê aquilo como <code>ok</code>:</p>
+<div class="code"><pre data-lang="ts">import { probeModels } from 'cq-scale';
+
+const raw = Uint8Array.of(0x02, 0x30, 0x31, 0x32, 0x35, 0x30, 0x03);
+probeModels(raw).slice(0, 4).map(({ model, reading }) =&gt; `${model} ${reading.kgText}`);</pre>
+<div class="code-out">
+  <div class="code-label">Resultado</div>
+  <pre data-lang="out">[ 'filizola 1.250', 'toledo 1.250', 'digitron 12.50', 'magellan 1.250' ]</pre>
+</div>
+</div>
+<p>A lista traz só os modelos que leram <code>ok</code>. Os que acharam um peso vêm primeiro. Os que leram 0 vêm depois, porque um modelo que lê 0 de quase qualquer coisa não ajuda a decidir.</p>
+<p>A opção <code>profile</code> usa o mesmo perfil da sessão (padrão <code>recommended</code>).</p>
+
+<h2 id="probe-models__pick-one">Escolher entre os candidatos</h2>
+<p>Vários modelos usam o mesmo formato, então a lista quase sempre tem mais de um. No exemplo, a Digitron lê o mesmo quadro como 12,50 kg. Mostre os candidatos ao técnico com o peso que cada um leu e deixe ele escolher o que bate com o visor. A detecção automática de modelo não faz parte desta versão.</p>
+</article>
+</section>
+
+<section class="page hidden" id="cancel">
+<article>
+<h1>Cancelar com AbortSignal</h1>
+<p class="subtitle">Leitura, leitura estável e preço por quilo aceitam um <code>signal</code>. Cancelado, a promessa falha com <code>CANCELLED</code>.</p>
+
+<h2 id="cancel__signal">Com AbortController</h2>
+<div class="code"><pre data-lang="ts">const controller = new AbortController();
+cancelButton.onclick = () =&gt; controller.abort();
+
+try {
+  const reading = await scale.readStable({ signal: controller.signal });
+  addItem(reading.kgText);
+} catch (error) {
+  if ((error as { code?: string }).code === 'CANCELLED') return; // o operador desistiu
+  throw error;
+}</pre></div>
+<p>A mensagem do erro é <code>Leitura da balança cancelada.</code> e o motivo do <code>abort()</code> fica em <code>cause</code>. Um <code>signal</code> já abortado cancela antes de mandar o pedido.</p>
+
+<h2 id="cancel__close">close() cancela tudo</h2>
+<p><code>close()</code> cancela com <code>CANCELLED</code> toda leitura, leitura estável e monitor que estiver rodando na sessão, espera uma abertura em andamento e só então fecha a porta. Ao sair da tela de venda, um <code>close()</code> basta.</p>
+
+<h2 id="cancel__watch">E o monitor?</h2>
+<p><code>watch()</code> não recebe <code>signal</code>. Ele devolve a função <code>stop()</code>. Veja <a href="#watch">Monitorar</a>.</p>
+</article>
+</section>
+
+<section class="page hidden" id="bridge">
+<article>
+<h1>Opções da balança</h1>
+<p class="subtitle">Tudo o que <code>ScaleLib.make()</code> aceita. Só <code>model</code> e <code>port</code> (ou <code>transport</code>) são obrigatórios.</p>
+
+<h2 id="bridge__example">Exemplo completo</h2>
+<div class="code"><pre data-lang="ts">import { ScaleLib } from 'cq-scale';
+
+const scale = ScaleLib.make({
+  model: 'toledo',
+  port: 'COM3',
+  serial: { baudRate: 9600, dataBits: 8, parity: 'none', stopBits: 1, handshake: 'none' },
+  profile: 'recommended',
+  fixes: { 'FIX-05': false },
+  timeouts: { readMs: 1000, connectMs: 3000 },
+  divisor: 1,
+  minKg: 0.005,
+  logger: (level, msg, data) =&gt; console.log(level, msg, data),
+});</pre></div>
+<p><code>make()</code> confere as opções de uma vez e junta os problemas num <code>INVALID_CONFIG</code> só. Erro em <code>fixes</code> ou <code>position</code> vem num <code>INVALID_CONFIG</code> à parte. Nenhuma porta abre ali.</p>
+
+<h2 id="bridge__fields">Campos</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Campo</th><th>Padrão</th><th>O que é</th></tr></thead>
+<tbody>
+<tr><td><code>model</code></td><td>obrigatório</td><td>Nome estável do modelo (<code>'toledo'</code>). Veja <a href="#models">Modelos</a>.</td></tr>
+<tr><td><code>port</code></td><td>obrigatório sem <code>transport</code></td><td><code>COM3</code>, <code>/dev/ttyUSB0</code>, <code>TCP:192.168.0.50:4001</code> ou <code>SIM:toledo</code>. Veja <a href="#ports">Portas aceitas</a>.</td></tr>
+<tr><td><code>transport</code></td><td>nenhum</td><td>Transporte do próprio app. Ganha de <code>port</code>. Veja <a href="#bridge/transport">abaixo</a>.</td></tr>
+<tr><td><code>serial</code></td><td>o do modelo</td><td>Velocidade, bits, paridade, parada e controle de fluxo. Só o que você passar troca.</td></tr>
+<tr><td><code>profile</code></td><td><code>'recommended'</code></td><td><code>'compat'</code> lê igual ao sistema antigo. Veja <a href="#profiles">Perfis</a>.</td></tr>
+<tr><td><code>fixes</code></td><td>nenhum</td><td>Liga (<code>true</code>) ou desliga (<code>false</code>) uma correção por cima do perfil. Veja <a href="#fixes">Correções</a>.</td></tr>
+<tr><td><code>timeouts</code></td><td><code>{ readMs: 1000, connectMs: 3000 }</code></td><td>Veja <a href="#timeouts">Tempos</a>.</td></tr>
+<tr><td><code>divisor</code></td><td><code>1</code></td><td>Potência de 10 para balança que manda inteiro. Veja <a href="#weight-options">Divisor, posição e peso mínimo</a>.</td></tr>
+<tr><td><code>position</code></td><td>nenhuma</td><td>Onde está o peso no quadro (Genérica, Nenhuma, Marte, Libratek e Lenke).</td></tr>
+<tr><td><code>minKg</code></td><td><code>0</code></td><td>Peso abaixo disso marca <code>belowMin: true</code>. Mais nada muda.</td></tr>
+<tr><td><code>logger</code></td><td>nenhum</td><td>Função <code>(level, msg, data)</code>. Veja <a href="#bridge/logger">abaixo</a>.</td></tr>
+<tr><td><code>deps</code></td><td><code>{}</code></td><td><code>{ serialport }</code> já carregado pelo app. Veja <a href="#installation/electron">No Electron</a>.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="bridge__serial">Serial</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Campo</th><th>Valores aceitos</th></tr></thead>
+<tbody>
+<tr><td><code>baudRate</code></td><td>1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200</td></tr>
+<tr><td><code>dataBits</code></td><td>7 ou 8</td></tr>
+<tr><td><code>parity</code></td><td><code>'none'</code>, <code>'even'</code>, <code>'odd'</code>, <code>'mark'</code>, <code>'space'</code></td></tr>
+<tr><td><code>stopBits</code></td><td>1, 1.5 ou 2</td></tr>
+<tr><td><code>handshake</code></td><td><code>'none'</code>, <code>'xon-xoff'</code>, <code>'rts-cts'</code>, <code>'dtr-dsr'</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>O padrão de cada modelo está em <a href="#models">Modelos</a>. Mude só quando a balança foi configurada diferente no menu dela.</p>
+
+<h2 id="bridge__logger">Logger</h2>
+<p>O pacote não escreve em console nem em arquivo. Passe uma função e ele avisa o que fez:</p>
+<div class="code"><pre data-lang="out">debug read.start { port: 'SIM:toledo', model: 'toledo', hex: '05' }
+info read.done { status: 'ok', hex: '02 30 30 32 35 30 03' }</pre></div>
+<p>O <code>hex</code> do <code>read.start</code> é o pedido e o do <code>read.done</code> é o quadro lido. É o que você precisa para investigar uma balança que não lê (veja <a href="#garbage">Chega lixo</a>). Outros eventos: <code>price.done</code>, <code>watch.error</code> e <code>watch.callback</code> (a sua função do monitor lançou erro).</p>
+
+<h2 id="bridge__transport">Transporte próprio</h2>
+<p>Para Bluetooth, Web Serial ou o SDK de um fabricante, implemente <code>ScaleTransport</code> e passe em <code>transport</code>. A sessão continua cuidando de pedido, quadro, fila e leitura estável:</p>
+<div class="code"><pre data-lang="ts">import type { ScaleTransport } from 'cq-scale';
+
+class MyTransport implements ScaleTransport {
+  readonly id = 'BT:balanca-1';   // chave da fila por porta
+  get isOpen() { return this.connected; }
+  async open() { /* conecta */ }
+  async write(bytes: Uint8Array) { /* manda */ }
+  onData(listener: (bytes: Uint8Array) =&gt; void) { /* registra */ return () =&gt; {}; }
+  async flush() { /* descarta o que está esperando */ }
+  async close() { /* desconecta */ }
+  private connected = false;
+}</pre></div>
+<p><code>isOpen</code> precisa ficar <code>false</code> quando a conexão cai sozinha. É assim que a sessão sabe que precisa reabrir.</p>
+</article>
+</section>
+
+<section class="page hidden" id="profiles">
+<article>
+<h1>Perfis</h1>
+<p class="subtitle"><code>recommended</code> é o padrão do PDV. <code>compat</code> lê exatamente como o sistema antigo.</p>
+
+<h2 id="profiles__two-profiles">Os dois perfis</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Perfil</th><th>Quando usar</th></tr></thead>
+<tbody>
+<tr><td><code>recommended</code> (padrão)</td><td>Sempre, num PDV novo. Liga as correções que evitam peso errado: quadro pela metade, sinal perdido, estado lido como peso.</td></tr>
+<tr><td><code>compat</code></td><td>Para comparar com o sistema antigo, lado a lado, na migração. Dá o mesmo número para a mesma resposta, inclusive nos casos em que o antigo errava.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="code"><pre data-lang="ts">ScaleLib.make({ model: 'toledo', port: 'COM3', profile: 'compat' });</pre></div>
+<p>O mesmo perfil vale para <code>createProtocol()</code> e <code>probeModels()</code>, que também usam <code>recommended</code> quando nada é dito.</p>
+
+<h2 id="profiles__why-compat">Por que existe o compat</h2>
+<p>Na troca de sistema, a primeira pergunta é "a balança lê igual?". Com <code>compat</code> a resposta é sim, provada por 55 casos de teste com respostas de balança. Isso separa os dois assuntos: primeiro trocar o sistema sem mudar o peso, depois ligar as correções sabendo o que cada uma muda.</p>
+
+<h2 id="profiles__override">Ligar ou desligar uma correção</h2>
+<p>A opção <code>fixes</code> muda uma correção por cima do perfil. Serve para isolar um problema numa balança específica:</p>
+<div class="code"><pre data-lang="ts">ScaleLib.make({ model: 'toledo', port: 'COM3', fixes: { 'FIX-05': false } });
+ScaleLib.make({ model: 'marte', port: 'COM3', fixes: { 'FIX-10': true } });</pre></div>
+<p>Id que não existe dá <code>INVALID_CONFIG</code>. <code>undefined</code> deixa como o perfil manda. A lista completa está em <a href="#fixes">Correções</a>.</p>
+</article>
+</section>
+
+<section class="page hidden" id="fixes">
+<article>
+<h1>Correções (FIX)</h1>
+<p class="subtitle">O que o perfil <code>recommended</code> muda em relação ao <code>compat</code>, uma correção por linha.</p>
+
+<h2 id="fixes__table">Tabela</h2>
+<p>Gerada do código (<code>ScaleFixes.ts</code>). "Ligada no <code>recommended</code>" quer dizer desligada no <code>compat</code>.</p>
+<!-- gen:fixes -->
+<div class="table-wrap">
+<table>
+<thead><tr><th>Correção</th><th>Ligada</th><th>O que muda</th><th>Caso que prova</th></tr></thead>
+<tbody>
+<tr><td><code>FIX-01</code></td><td>no <code>recommended</code></td><td>Só lê quadro completo. Pedaço ou lixo dá <code>invalid</code></td><td>golden 11 e 46, quadro pela metade</td></tr>
+<tr><td><code>FIX-02</code></td><td>sempre</td><td>O intérprete nunca lança. O que escapava vira <code>invalid</code></td><td>golden 15 (vale em todos os perfis)</td></tr>
+<tr><td><code>FIX-03</code></td><td>no <code>recommended</code></td><td>Mantém o sinal: peso negativo vira <code>negative</code> com o kg</td><td>golden 05, 25, 29, 30, 32, 33, 34, 52</td></tr>
+<tr><td><code>FIX-04</code></td><td>no <code>recommended</code></td><td>Preço por quilo acima de 9.999,99 é recusado (o quadro só tem 6 dígitos)</td><td>golden 13</td></tr>
+<tr><td><code>FIX-05</code></td><td>no <code>recommended</code></td><td>Toledo, Magellan, 2090N e 9091: estado e casas lidos por quadro, checksum conferido</td><td>golden 08, 09, 16, 19, 24</td></tr>
+<tr><td><code>FIX-06</code></td><td>no <code>recommended</code></td><td>Estados que eram lidos como peso: 2090 <code>x</code>, Precision com STX, Saturno <code>O</code>, Magna <code>I</code>, líquido do WT27R, contadora da Digitron UL</td><td>golden 14, 45, 51, 42, 23 e um quadro do WT27R com tara</td></tr>
+<tr><td><code>FIX-07</code></td><td>no <code>recommended</code></td><td>Muller não perde o ponto. Libratek aceita espaço depois do sinal</td><td>golden 29 e 55</td></tr>
+<tr><td><code>FIX-08</code></td><td>no <code>recommended</code></td><td>WT1000 e WT3000 ABS leem um quadro só. O WT3000 ABS lê <code>US</code> como instável</td><td>golden 34 e 35</td></tr>
+<tr><td><code>FIX-09</code></td><td>no <code>recommended</code></td><td>O número aceita <code>.</code> e <code>,</code> em qualquer região</td><td>golden 41, 44, 51 e Magellan com vírgula</td></tr>
+<tr><td><code>FIX-10</code></td><td>só pedindo em <code>fixes</code></td><td>Marte recebe só o <code>D05</code>, sem o ENQ antes</td><td>pedido do golden 27</td></tr>
+</tbody>
+</table>
+</div>
+<!-- /gen:fixes -->
+
+<h2 id="fixes__notes">Observações</h2>
+<ul>
+<li><strong>FIX-02 vale sempre.</strong> O intérprete nunca lança exceção, em nenhum perfil. O que era erro vira <code>invalid</code> com o nome do erro em <code>compatError</code>.</li>
+<li><strong>FIX-10 só ligando à mão.</strong> Tirar o ENQ do pedido da Marte muda o que vai para a balança. Ligue só se a sua Marte não responde com o ENQ.</li>
+<li><strong>FIX-05 lê só parte dos bits de estado da Toledo.</strong> Estável, sobrecarga e casas decimais vêm do quadro. A tabela completa dos bytes de estado (SWA e SWB) não está implementada, porque não há documentação confiável dela. P03, 2090N e 9091 seguem com 3 casas.</li>
+<li>Com FIX-05, um quadro com checksum errado vira <code>invalid</code> em vez de um peso.</li>
+</ul>
+</article>
+</section>
+
+<section class="page hidden" id="weight-options">
+<article>
+<h1>Divisor, posição e peso mínimo</h1>
+<p class="subtitle">Três ajustes do número lido. Nenhum deles arredonda.</p>
+
+<h2 id="weight-options__divisor">divisor</h2>
+<p>Para balança que manda o peso inteiro, em gramas por exemplo. Aceita 1, 10, 100, 1000 ou 10000. A divisão é feita no texto, movendo a vírgula, então não aparece erro de ponto flutuante:</p>
+<div class="code"><pre data-lang="ts">ScaleLib.make({ model: 'toledo', port: 'SIM:toledo', divisor: 1000 });
+// a balança manda 1.000 e a leitura volta kgText '0.001000', kg 0.001</pre></div>
+<p>O <code>compatCode</code> nunca é dividido. Outro valor de <code>divisor</code> dá <code>INVALID_CONFIG</code>.</p>
+
+<h2 id="weight-options__position">position</h2>
+<p>A Genérica, a Nenhuma (genérica), a Marte e a Libratek não têm formato fixo. Diga onde está o peso no quadro, com <code>start</code> a partir de 1 e <code>length</code> em caracteres:</p>
+<div class="code"><pre data-lang="ts">ScaleLib.make({ model: 'generic', port: 'COM3', position: { start: 2, length: 6 } });</pre></div>
+<p>Sem <code>position</code>, esses modelos leem 0. A Lenke LK2500 usa só o <code>start</code> para achar o campo. Os outros modelos ignoram a opção. <code>start</code> e <code>length</code> têm que ser inteiros, 0 ou mais.</p>
+
+<h2 id="weight-options__min-kg">minKg</h2>
+<p>Marca <code>belowMin: true</code> na leitura <code>ok</code> com peso abaixo do valor. Não muda o <code>status</code> nem a mensagem:</p>
+<div class="code"><pre data-lang="ts">const scale = ScaleLib.make({ model: 'toledo', port: 'COM3', minKg: 0.5 });
+const reading = await scale.read();
+if (reading.belowMin) showMessage('Peso abaixo do mínimo para este produto.');</pre></div>
+<p>A regra de venda é do app. O pacote só marca, porque o mínimo muda por produto e por loja.</p>
+</article>
+</section>
+
+<section class="page hidden" id="timeouts">
+<article>
+<h1>Tempos</h1>
+<p class="subtitle">Todos os tempos, onde mudar e o padrão.</p>
+
+<h2 id="timeouts__table">Tabela</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Tempo</th><th>Onde</th><th>Padrão</th><th>O que é</th></tr></thead>
+<tbody>
+<tr><td><code>readMs</code></td><td><code>timeouts</code> no <code>make()</code></td><td>1000 ms</td><td>Uma leitura, do pedido até o quadro completo. Acabou sem nada, <code>no-response</code>. Também limita a escrita na porta.</td></tr>
+<tr><td><code>connectMs</code></td><td><code>timeouts</code> no <code>make()</code></td><td>3000 ms</td><td>Conectar uma balança em rede (<code>TCP:</code>).</td></tr>
+<tr><td><code>timeoutMs</code></td><td><code>readStable()</code></td><td>8000 ms</td><td>Tempo total da leitura estável.</td></tr>
+<tr><td><code>intervalMs</code></td><td><code>watch()</code></td><td>300 ms</td><td>Pausa entre pedidos do monitor (balança sob demanda).</td></tr>
+</tbody>
+</table>
+</div>
+<p>Todos em milissegundos, inteiros e maiores que zero. Outro valor dá <code>INVALID_CONFIG</code>.</p>
+
+<h2 id="timeouts__fixed">Tempos fixos de alguns modelos</h2>
+<ul>
+<li>Urano POP: a sessão espera 600 ms depois do pedido antes de contar o <code>readMs</code>. A balança demora para começar a responder.</li>
+<li>Modelos sem fim de quadro conhecido (Nenhuma, Genérica, Marte, Urano, Urano UDC, Urano POP, Digitron UL): a leitura fecha 100 ms depois do último byte, ou quando o <code>readMs</code> acaba.</li>
+</ul>
+
+<h2 id="timeouts__slow-scale">Balança lenta</h2>
+<p>Se uma balança responde, mas a leitura dá <code>no-response</code> ou <code>invalid</code> de vez em quando, aumente o <code>readMs</code> (por exemplo, 2000). Não diminua abaixo do padrão sem testar na balança: uma resposta cortada pelo tempo vira <code>invalid</code>.</p>
+</article>
+</section>
+
+<section class="page hidden" id="models">
+<article>
+<h1>Modelos</h1>
+<p class="subtitle">Os 40 modelos, com o valor de <code>model</code>, a serial padrão e o que cada um aceita.</p>
+
+<h2 id="models__table">Tabela</h2>
+<p>Gerada do registro de modelos (<code>ScaleModel.ts</code>). "Contínua" é a balança que manda o peso sozinha, sem pedido.</p>
+<!-- gen:models -->
+<div class="table-wrap">
+<table>
+<thead><tr><th>Modelo</th><th>Valor de <code>model</code></th><th>Serial padrão</th><th>Como lê</th><th>Recursos</th></tr></thead>
+<tbody>
+<tr><td>Nenhuma (genérica)</td><td><code>none</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Filizola</td><td><code>filizola</code></td><td>2400 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Toledo (Prix, 9098, Self-Checkout)</td><td><code>toledo</code></td><td>9600 8N1</td><td>sob demanda</td><td>preço/kg, tara, zero, display</td></tr>
+<tr><td>Toledo 2090</td><td><code>toledo-2090</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Toledo 2180</td><td><code>toledo-2180</code></td><td>9600 8N1</td><td>sob demanda, 5 linhas</td><td>—</td></tr>
+<tr><td>Urano</td><td><code>urano</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>LucasTec</td><td><code>lucastec</code></td><td>9600 8N1</td><td>sob demanda, 4 linhas</td><td>—</td></tr>
+<tr><td>Magna</td><td><code>magna</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Digitron</td><td><code>digitron</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Magellan (scanner com balança)</td><td><code>magellan</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Urano POP</td><td><code>urano-pop</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Líder LD2052</td><td><code>lider</code></td><td>2400 8N1</td><td>contínua</td><td>—</td></tr>
+<tr><td>Rinnert</td><td><code>rinnert</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Muller</td><td><code>muller</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Saturno</td><td><code>saturno</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>AFTS</td><td><code>afts</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Genérica</td><td><code>generic</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Libratek</td><td><code>libratek</code></td><td>9600 8N1</td><td>contínua</td><td>—</td></tr>
+<tr><td>Micheletti</td><td><code>micheletti</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Alfa</td><td><code>alfa</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Toledo 9091, 8530, 8540</td><td><code>toledo-9091</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Weightech WT1000</td><td><code>weightech-wt1000</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Marel CG62XL</td><td><code>marel-cg62xl</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Weightech WT3000 ABS</td><td><code>weightech-wt3000-abs</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Toledo 2090N</td><td><code>toledo-2090n</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Toledo BCS21</td><td><code>toledo-bcs21</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Precision</td><td><code>precision</code></td><td>1200 8N1</td><td>contínua</td><td>—</td></tr>
+<tr><td>Digitron UL</td><td><code>digitron-ul</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Libratek WT3000IR</td><td><code>libratek-wt3000ir</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Toledo Ti420</td><td><code>toledo-ti420</code></td><td>9600 8N1</td><td>sob demanda, 5 linhas</td><td>—</td></tr>
+<tr><td>Weightech WT27R (rede)</td><td><code>weightech-wt27r-eth</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Capital</td><td><code>capital</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Marte</td><td><code>marte</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Lenke LK2500</td><td><code>lenke-lk2500</code></td><td>9600 8N1 xon-xoff</td><td>contínua</td><td>—</td></tr>
+<tr><td>Weigh TRU-Test</td><td><code>weigh-tru-test</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Urano UDC</td><td><code>urano-udc</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Siciliano</td><td><code>siciliano</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Trentin</td><td><code>trentin</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Weightech WT3000IR ABS</td><td><code>weightech-wt3000ir-abs</code></td><td>9600 8N1</td><td>sob demanda</td><td>—</td></tr>
+<tr><td>Ramuza (Self-Checkout)</td><td><code>ramuza</code></td><td>9600 8N1</td><td>sob demanda</td><td>preço/kg, tara, zero, display</td></tr>
+</tbody>
+</table>
+</div>
+<!-- /gen:models -->
+
+<h2 id="models__store-the-name">Guarde o nome, não o número</h2>
+<p>O valor salvo na configuração é o nome estável (<code>'toledo'</code>). Cada modelo também tem um <code>ordinal</code>, a posição na lista do sistema antigo, que só serve para migrar cadastro velho:</p>
+<div class="code"><pre data-lang="ts">import { fromCompatName, fromOrdinal } from 'cq-scale';
+
+fromOrdinal(2);                // 'toledo'
+fromCompatName('balToledo');   // 'toledo'</pre></div>
+<p>Os dois devolvem <code>undefined</code> quando não acham.</p>
+
+<h2 id="models__select">Montando o seletor</h2>
+<p><code>ScaleLib.models()</code> (ou <code>listModels()</code> na entrada pura) devolve a lista na mesma ordem da tabela, com <code>label</code> em pt-BR, <code>serialDefaults</code>, <code>features</code>, <code>continuous</code> e o pedido em <code>request</code>.</p>
+</article>
+</section>
+
+<section class="page hidden" id="weight-reading">
+<article>
+<h1>WeightReading</h1>
+<p class="subtitle">O que toda leitura devolve, campo a campo.</p>
+
+<h2 id="weight-reading__example">Exemplo</h2>
+<div class="code"><pre data-lang="out">{
+  status: 'ok',
+  kg: 1,
+  kgText: '1.000',
+  compatCode: 1,
+  raw: Uint8Array [ 02 30 31 30 30 30 03 ],
+  alive: true,
+  message: 'Peso lido.',
+  at: 1796937294290
+}</pre></div>
+
+<h2 id="weight-reading__fields">Campos</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Campo</th><th>Tipo</th><th>O que é</th></tr></thead>
+<tbody>
+<tr><td><code>status</code></td><td><code>WeightStatus</code></td><td>O resultado. Veja <a href="#status-messages">Status e mensagens</a>.</td></tr>
+<tr><td><code>kg</code></td><td><code>number | null</code></td><td>O peso em kg. Só no <code>ok</code> e no <code>negative</code> quando o quadro traz o número.</td></tr>
+<tr><td><code>kgText</code></td><td><code>string | null</code></td><td>O decimal com ponto, como veio da balança (<code>'1.250'</code>). Nunca arredondado.</td></tr>
+<tr><td><code>compatCode</code></td><td><code>number</code></td><td>O número que o perfil <code>compat</code> devolve. Só para diagnóstico.</td></tr>
+<tr><td><code>compatError</code></td><td><code>string</code>, opcional</td><td>Nome do erro que o intérprete antigo deixaria escapar. Vem com <code>invalid</code>.</td></tr>
+<tr><td><code>belowMin</code></td><td><code>boolean</code>, opcional</td><td>Peso abaixo de <code>minKg</code>.</td></tr>
+<tr><td><code>raw</code></td><td><code>Uint8Array</code></td><td>Os bytes do quadro interpretado.</td></tr>
+<tr><td><code>alive</code></td><td><code>boolean</code></td><td>Chegou pelo menos um byte.</td></tr>
+<tr><td><code>message</code></td><td><code>string</code></td><td>Texto em pt-BR para o operador.</td></tr>
+<tr><td><code>at</code></td><td><code>number</code></td><td><code>Date.now()</code> da leitura.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="weight-reading__kg-text">kg ou kgText?</h2>
+<p>Para mostrar e para calcular preço, prefira <code>kgText</code>. Ele é o texto exato do visor e não carrega erro de ponto flutuante. <code>kg</code> serve para comparar (<code>kg !== 0</code>, <code>kg &gt; limite</code>).</p>
+
+<h2 id="weight-reading__compat-code">Não use compatCode em regra</h2>
+<p><code>compatCode</code> mistura peso e código de estado num número só (por exemplo, -1 é instável). Ele existe para comparar com o sistema antigo. Regra de negócio usa <code>status</code> e <code>kg</code>.</p>
+</article>
+</section>
+
+<section class="page hidden" id="status-messages">
+<article>
+<h1>Status e mensagens</h1>
+<p class="subtitle">Os sete <code>status</code> de uma leitura e o texto que vai em <code>message</code>.</p>
+
+<h2 id="status-messages__table">Tabela</h2>
+<p>Gerada do código (<code>WeightStatus</code> e <code>ScaleMessages</code>).</p>
+<!-- gen:messages -->
+<div class="table-wrap">
+<table>
+<thead><tr><th><code>status</code></th><th><code>message</code></th></tr></thead>
+<tbody>
+<tr><td><code>ok</code></td><td>Peso lido.</td></tr>
+<tr><td><code>unstable</code></td><td>Balança instável. Espere o peso parar.</td></tr>
+<tr><td><code>negative</code></td><td>Peso negativo. Zere a balança.</td></tr>
+<tr><td><code>overload</code></td><td>Peso acima do limite da balança.</td></tr>
+<tr><td><code>not-ready</code></td><td>Balança ainda não está pronta. Espere alguns segundos.</td></tr>
+<tr><td><code>no-response</code></td><td>A balança não respondeu. Confira o cabo, a porta e se ela está ligada.</td></tr>
+<tr><td><code>invalid</code></td><td>Resposta da balança não reconhecida. Confira o modelo e a velocidade da porta.</td></tr>
+<tr><td><code>ok</code> com 0 kg</td><td>Coloque o produto na balança.</td></tr>
+</tbody>
+</table>
+</div>
+<!-- /gen:messages -->
+<p>Compare pelo valor (<code>reading.status === 'ok'</code>) ou pela constante (<code>WeightStatus.OK</code>). Os dois são o mesmo texto.</p>
+
+<h2 id="status-messages__empty-plate">Prato vazio</h2>
+<p>A balança não diferencia prato vazio de um ruído em zero. Por isso 0 kg é <code>ok</code>, com a mensagem pedindo o produto. O app decide se aceita 0 kg (quase nunca aceita).</p>
+
+<h2 id="status-messages__custom-text">Trocar o texto</h2>
+<p>As mensagens ficam em <code>ScaleMessages</code>. Para usar outro texto, monte o seu pelo <code>status</code> e ignore o <code>message</code>:</p>
+<div class="code"><pre data-lang="ts">const TEXT: Partial&lt;Record&lt;WeightStatus, string&gt;&gt; = { unstable: 'Aguarde o peso estabilizar.' };
+showMessage(TEXT[reading.status] ?? reading.message);</pre></div>
+<p><code>formatMessage(template, params)</code> troca cada <code>:nome</code> pelo valor, como o pacote faz nas mensagens de erro.</p>
+</article>
+</section>
+
+<section class="page hidden" id="errors">
+<article>
+<h1>Erros</h1>
+<p class="subtitle">Só configuração e porta lançam erro. Todo erro tem um <code>code</code> estável. Compare por ele.</p>
+
+<div class="code"><pre data-lang="ts">try {
+  await scale.read();
+} catch (error) {
+  const { code, message } = error as ScaleException;
+  if (code === 'PORT_BUSY') showMessage('Feche o outro programa que usa a balança.');
+  else if (code === 'CANCELLED') return;
+  else showMessage(message);
+}</pre></div>
+<div class="callout trap">
+  <span class="ico">⚠</span>
+  <div class="body">
+    <span class="t">Compare por <code>code</code>, não por <code>instanceof</code></span>
+    <p>As entradas <code>cq-scale</code> e <code>cq-scale/protocol</code> têm cada uma sua cópia das classes. Se o erro vier de uma e a classe for importada da outra, <code>instanceof</code> dá falso. O <code>code</code> funciona sempre.</p>
+  </div>
+</div>
+<p>Todo erro estende <code>ScaleException</code> e traz <code>code</code>, <code>params</code> (os valores da mensagem) e, quando houver, <code>cause</code>.</p>
+
+<h2 id="errors__codes">Códigos</h2>
+<p>Gerada do código (<code>ScaleErrorCode</code> e <code>ScaleMessages.errors</code>).</p>
+<!-- gen:errors -->
+<div class="table-wrap">
+<table>
+<thead><tr><th><code>code</code></th><th>Mensagem (<code>:nome</code> é trocado pelo valor)</th></tr></thead>
+<tbody>
+<tr><td><code>INVALID_CONFIG</code></td><td>Configuração da balança inválida. :reason</td></tr>
+<tr><td><code>PORT_NOT_FOUND</code></td><td>A porta :port não foi encontrada. Confira o nome da porta e o cabo.</td></tr>
+<tr><td><code>PORT_BUSY</code></td><td>A porta :port está em uso por outro programa. Feche o outro programa e tente de novo.</td></tr>
+<tr><td><code>PORT_INVALID</code></td><td>A porta :port não é válida. Use, por exemplo, COM1, /dev/ttyUSB0 ou TCP:192.168.0.10:4001.</td></tr>
+<tr><td><code>PORT_CLOSED</code></td><td>A porta :port está fechada. Abra a porta e tente de novo.</td></tr>
+<tr><td><code>DEPENDENCY_MISSING</code></td><td>Falta o pacote :pkg para usar :feature. Instale com npm install :pkg.</td></tr>
+<tr><td><code>DEPENDENCY_LOAD_FAILED</code></td><td>O pacote :pkg está instalado, mas não carregou (:reason). Reinstale ou recompile para esta versão do Node ou do Electron.</td></tr>
+<tr><td><code>NOT_SUPPORTED</code></td><td>A balança :model não aceita :feature.</td></tr>
+<tr><td><code>CANCELLED</code></td><td>Leitura da balança cancelada.</td></tr>
+</tbody>
+</table>
+</div>
+<!-- /gen:errors -->
+
+<h2 id="errors__classes">Classes</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Classe</th><th>Códigos</th><th>Quando</th></tr></thead>
+<tbody>
+<tr><td><code>ScaleConfigException</code></td><td><code>INVALID_CONFIG</code></td><td><code>make()</code>, opções de leitura, preço fora do limite</td></tr>
+<tr><td><code>ScalePortException</code></td><td><code>PORT_NOT_FOUND</code>, <code>PORT_BUSY</code>, <code>PORT_INVALID</code>, <code>PORT_CLOSED</code></td><td>Texto da porta (<code>make()</code>) ou ao abrir e escrever</td></tr>
+<tr><td><code>ScaleDependencyException</code></td><td><code>DEPENDENCY_MISSING</code>, <code>DEPENDENCY_LOAD_FAILED</code></td><td>Ao abrir a serial ou listar portas sem o <code>serialport</code></td></tr>
+<tr><td><code>ScaleNotSupportedException</code></td><td><code>NOT_SUPPORTED</code></td><td>Preço/kg, tara, zero ou display num modelo que não aceita</td></tr>
+<tr><td><code>ScaleCancelledException</code></td><td><code>CANCELLED</code></td><td><code>signal</code> abortado ou <code>close()</code> no meio</td></tr>
+</tbody>
+</table>
+</div>
+<p>Uma leitura que não achou peso nunca lança. Ela volta com <code>status</code> <code>no-response</code> ou <code>invalid</code>.</p>
+</article>
+</section>
+
+<section class="page hidden" id="ports">
+<article>
+<h1>Portas aceitas</h1>
+<p class="subtitle">O texto de <code>port</code> decide o transporte.</p>
+
+<h2 id="ports__formats">Formatos</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Formato</th><th>Exemplo</th><th>Transporte</th></tr></thead>
+<tbody>
+<tr><td><code>COMn</code></td><td><code>COM3</code>, <code>\\.\COM12</code></td><td>Serial no Windows (precisa do <code>serialport</code>)</td></tr>
+<tr><td><code>/dev/...</code></td><td><code>/dev/ttyUSB0</code>, <code>/dev/ttyS0</code></td><td>Serial no Linux e no Mac (precisa do <code>serialport</code>)</td></tr>
+<tr><td><code>TCP:host:porta</code></td><td><code>TCP:192.168.0.50:4001</code>, <code>TCP:[fe80::1]:4001</code></td><td>Balança em rede ou conversor serial para rede</td></tr>
+<tr><td><code>SIM:modelo</code></td><td><code>SIM:toledo</code></td><td>Simulador em memória. Veja <a href="#simulator">Simulador</a>.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Maiúscula ou minúscula tanto faz no prefixo e no <code>COM</code>. Na rede a porta é obrigatória, porque balança em rede não tem porta padrão. IPv6 vai entre colchetes. Qualquer outro texto dá <code>PORT_INVALID</code>.</p>
+
+<h2 id="ports__same-port">Mesma porta, nomes diferentes</h2>
+<p><code>COM3</code> e <code>\\.\COM3</code> são a mesma porta para a fila. Duas sessões nelas nunca leem ao mesmo tempo. O nome normalizado aparece em <code>scale.status().port</code>.</p>
+
+<h2 id="ports__other">Bluetooth e outros</h2>
+<p>Não existe prefixo para Bluetooth nesta versão. Para ele, ou para Web Serial, use a opção <code>transport</code> (veja <a href="#bridge/transport">Transporte próprio</a>).</p>
+</article>
+</section>
+
+<section class="page hidden" id="protocol-entry">
+<article>
+<h1>Entrada protocol</h1>
+<p class="subtitle"><code>cq-scale/protocol</code> interpreta bytes de balança em qualquer JavaScript, sem Node e sem porta.</p>
+
+<h2 id="protocol-entry__when">Quando usar</h2>
+<p>Quando a porta é de outro (Web Serial no navegador, um SDK, um log) e você só quer o pedido e a interpretação. No PDV com Electron use <code>cq-scale</code>, que já tem tudo isto mais a sessão.</p>
+
+<h2 id="protocol-entry__example">Exemplo</h2>
+<div class="code"><pre data-lang="ts">import { createProtocol, toReading } from 'cq-scale/protocol';
+
+const protocol = createProtocol('toledo');
+protocol.request();   // Uint8Array [ 05 ], o pedido a mandar
+
+const bytes = Uint8Array.of(0x02, 0x30, 0x31, 0x32, 0x35, 0x30, 0x03);
+const split = protocol.frame(bytes);
+if (split) {
+  const reading = toReading(protocol.interpret(split.frame), split.frame, true, Date.now(), { fixes: protocol.fixes });
+  console.log(reading.status, reading.kgText);
+}</pre>
+<div class="code-out">
+  <div class="code-label">Resultado</div>
+  <pre data-lang="out">ok 1.250</pre>
+</div>
+</div>
+<ul>
+<li><code>frame(buffer)</code> devolve <code>{ frame, rest }</code> quando há um quadro completo, ou <code>null</code> para esperar mais bytes. Guarde o <code>rest</code> para a próxima vez.</li>
+<li><code>interpret(frame)</code> nunca lança. Devolve o código e o texto do peso.</li>
+<li><code>toReading()</code> monta o <a href="#weight-reading"><code>WeightReading</code></a>. Passe <code>protocol.fixes</code> para ele ler o sinal do jeito do perfil. Aceita também <code>divisor</code> e <code>minKg</code>.</li>
+</ul>
+<div class="callout warn">
+  <span class="ico">!</span>
+  <div class="body">
+    <span class="t">Uma instância por balança</span>
+    <p>Alguns modelos (Toledo, Magellan) lembram as casas decimais do quadro anterior. Não use a mesma instância para duas balanças.</p>
+  </div>
+</div>
+
+<h2 id="protocol-entry__exports">O que a entrada tem</h2>
+<p>Modelos e registro (<code>ScaleModel</code>, <code>ScaleModels</code>, <code>listModels</code>, <code>fromCompatName</code>, <code>fromOrdinal</code>), <code>createProtocol</code>, <code>toReading</code>, <code>ScaleProtocolBase</code>, <code>FrameReaders</code>, <code>ScaleResponder</code>, <code>probeModels</code>, <code>SCALE_FIXES</code>, <code>WeightStatus</code>, <code>ScaleMessages</code>, <code>formatMessage</code>, <code>ScaleErrorCode</code> e as classes de erro. Nada de porta, sessão ou <code>listPorts</code>.</p>
+<p>Lembre de comparar erros por <code>code</code> (veja <a href="#errors">Erros</a>).</p>
+</article>
+</section>
+
+<section class="page hidden" id="port-busy">
+<article>
+<h1>Porta ocupada</h1>
+<p class="subtitle"><code>PORT_BUSY</code>: outro programa está com a porta aberta.</p>
+
+<h2 id="port-busy__cause">Por que acontece</h2>
+<p>Uma porta serial é de um programa só por vez. Os suspeitos de sempre:</p>
+<ul>
+<li>o PDV antigo ainda aberto, ou rodando como serviço,</li>
+<li>a demo do <code>cq-scale</code>, um monitor serial ou o programa do fabricante,</li>
+<li>uma segunda janela do próprio app.</li>
+</ul>
+<p>Feche o outro programa e tente de novo. A mensagem já diz isso ao operador.</p>
+
+<h2 id="port-busy__same-app">Dentro do mesmo app</h2>
+<p>Duas sessões do <code>cq-scale</code> na mesma porta serial brigam. A primeira deixa a porta aberta até o <code>close()</code> e a segunda recebe <code>PORT_BUSY</code>. Use uma sessão só por balança e compartilhe ela. A fila por porta reveza as leituras dessa sessão (<code>read</code>, <code>readStable</code>, <code>watch</code>).</p>
+
+<h2 id="port-busy__prevention">Como evitar</h2>
+<ul>
+<li>Não abra a porta no boot do app. Abra quando a tela de venda precisar.</li>
+<li>Chame <code>close()</code> ao sair da tela e ao fechar o app. Porta que fica aberta trava o próximo programa.</li>
+<li><code>listPorts()</code> não abre porta, pode chamar à vontade.</li>
+</ul>
+
+<h2 id="port-busy__windows">No Windows</h2>
+<p>Às vezes o Windows responde a uma porta ocupada com um erro que não parece "em uso". Aí o pacote dá <code>PORT_NOT_FOUND</code>. Se a porta aparece no <code>listPorts()</code> e mesmo assim dá <code>PORT_NOT_FOUND</code>, procure outro programa usando ela.</p>
+</article>
+</section>
+
+<section class="page hidden" id="no-data">
+<article>
+<h1>Nada chega</h1>
+<p class="subtitle"><code>no-response</code>: a porta abriu, mas a balança não mandou nenhum byte no tempo.</p>
+
+<h2 id="no-data__checklist">Confira nesta ordem</h2>
+<ol>
+<li><strong>Balança ligada e porta certa.</strong> Confira no <code>listPorts()</code> se a porta é a do adaptador da balança.</li>
+<li><strong>Cabo.</strong> Cabo serial de balança costuma ser específico do fabricante. Um cabo comum pode ter os fios de envio e recepção trocados. Adaptador USB precisa do driver instalado.</li>
+<li><strong>Velocidade.</strong> Com a velocidade errada muitas balanças nem respondem, porque não entendem o pedido. Confira a velocidade no menu da balança e compare com <a href="#models">Modelos</a>.</li>
+<li><strong>Modelo e modo.</strong> Veja abaixo.</li>
+</ol>
+
+<h2 id="no-data__continuous-vs-on-demand">Contínua ou sob demanda</h2>
+<p>Muitas balanças têm as duas opções no menu. O modelo escolhido precisa bater com o modo:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Balança configurada</th><th>Modelo no app</th><th>O que acontece</th></tr></thead>
+<tbody>
+<tr><td>Sob demanda</td><td>Contínua</td><td>Ninguém manda o pedido. Nada chega, <code>no-response</code>.</td></tr>
+<tr><td>Contínua</td><td>Sob demanda</td><td>Bytes chegam, mas o quadro pode vir cortado. Tende a dar <code>invalid</code> de vez em quando.</td></tr>
+</tbody>
+</table>
+</div>
+<p>A coluna "Como lê" de <a href="#models">Modelos</a> diz o que cada modelo espera.</p>
+
+<h2 id="no-data__logger">Veja os bytes</h2>
+<p>Ligue o <code>logger</code> e olhe o <code>hex</code>. <code>read.start</code> mostra o pedido mandado. Se o <code>read.done</code> vem com <code>no-response</code>, nenhum byte voltou. Se vem algo, o problema é outro (veja <a href="#garbage">Chega lixo</a>).</p>
+<p>Uma balança que responde devagar pode precisar de mais <code>readMs</code> (veja <a href="#timeouts">Tempos</a>).</p>
+</article>
+</section>
+
+<section class="page hidden" id="garbage">
+<article>
+<h1>Chega lixo</h1>
+<p class="subtitle"><code>invalid</code>: bytes chegam, mas não formam um quadro do modelo.</p>
+
+<h2 id="garbage__speed-parity">Velocidade ou paridade</h2>
+<p>É a causa mais comum. Com a velocidade ou a paridade errada, os bytes chegam trocados e nenhum modelo entende. Sinais típicos no <code>hex</code> do <code>logger</code>:</p>
+<ul>
+<li>bytes altos e aleatórios (<code>F8</code>, <code>E0</code>, <code>FE</code>) no lugar de dígitos (<code>30</code> a <code>39</code>): velocidade errada,</li>
+<li>dígitos quase certos, mas alguns com o bit de cima ligado (<code>B1</code> no lugar de <code>31</code>): paridade ou bits de dados errados (7E1 contra 8N1).</li>
+</ul>
+<p>Confira no menu da balança e passe em <code>serial</code> (veja <a href="#bridge/serial">Serial</a>).</p>
+
+<h2 id="garbage__wrong-model">Modelo errado</h2>
+<p>Se os bytes parecem um quadro limpo (dígitos entre <code>02</code> e <code>03</code>, ou terminando em <code>0D</code>) e mesmo assim dá <code>invalid</code>, o modelo pode estar errado. Copie o <code>hex</code> e use <a href="#probe-models"><code>probeModels()</code></a> para ver quem lê aquilo.</p>
+
+<h2 id="garbage__partial">Quadro pela metade</h2>
+<p>No perfil <code>recommended</code>, um quadro que não chegou inteiro no tempo dá <code>invalid</code> em vez de um peso errado (FIX-01). Se acontece sempre, aumente o <code>readMs</code>. Se acontece às vezes, é ruído no cabo ou balança contínua configurada como sob demanda.</p>
+</article>
+</section>
+
+<section class="page hidden" id="dependency-missing">
+<article>
+<h1>serialport no Electron</h1>
+<p class="subtitle"><code>DEPENDENCY_MISSING</code> ou <code>DEPENDENCY_LOAD_FAILED</code> ao abrir a serial ou listar portas.</p>
+
+<h2 id="dependency-missing__missing">DEPENDENCY_MISSING</h2>
+<p>O pacote não achou o <code>serialport</code>. Causas comuns:</p>
+<ul>
+<li>ele não está em <code>dependencies</code> do app (só em <code>devDependencies</code>, ou só no <code>cq-scale</code>),</li>
+<li>o bundler do processo principal empacotou o <code>cq-scale</code> e o <code>import()</code> do <code>serialport</code> não acha o pacote no lugar esperado,</li>
+<li>o electron-builder deixou o pacote fora do instalador (<code>files</code> filtrando <code>node_modules</code>).</li>
+</ul>
+<p>O jeito mais garantido é carregar você mesmo e passar em <code>deps</code>. Assim o caminho é resolvido pelo seu bundler:</p>
+<div class="code"><pre data-lang="ts">import * as serialport from 'serialport';
+
+ScaleLib.make({ model: 'toledo', port: 'COM3', deps: { serialport } });
+await ScaleLib.listPorts({ deps: { serialport } });</pre></div>
+
+<h2 id="dependency-missing__load-failed">DEPENDENCY_LOAD_FAILED</h2>
+<p>O <code>serialport</code> existe, mas o binário nativo não carregou. A mensagem traz o motivo entre parênteses. Causas comuns:</p>
+<ul>
+<li>o <code>.node</code> está dentro do <code>app.asar</code>. Use <code>"asarUnpack": ["**/node_modules/@serialport/**"]</code>.</li>
+<li>o binário foi feito para outra versão do Node ou do Electron. Reinstale ou recompile para a versão do Electron (por exemplo, com <code>@electron/rebuild</code>).</li>
+<li>o instalador foi gerado em outro sistema sem o binário do Windows. Confira se o binário <code>win32-x64</code> foi junto.</li>
+</ul>
+<p>Veja também <a href="#installation/electron">Instalação no Electron</a>.</p>
+</article>
+</section>
+  </main>
+
+  <aside id="toc-col" class="scroll-thin sticky top-14 hidden h-[calc(100vh-3.5rem)] w-56 shrink-0 overflow-y-auto py-9 pr-5 xl:block">
+    <p class="mb-2.5 pl-3 text-[0.68rem] font-bold uppercase tracking-[0.09em] text-faint">Nesta página</p>
+    <div id="toc"></div>
+  </aside>
+</div>
+
+<!-- ================================================================
+     Busca
+     ================================================================ -->
+<div id="overlay" class="fixed inset-0 z-[100] hidden bg-black/60 px-3 pt-[10vh] backdrop-blur-[2px]">
+  <div class="mx-auto max-w-xl overflow-hidden rounded-xl border border-brd bg-bg shadow-2xl">
+    <input id="q" type="search" placeholder="Buscar método, tipo ou seção…" autocomplete="off" spellcheck="false"
+      class="w-full border-0 border-b border-brd bg-transparent px-4 py-3.5 text-[0.98rem] text-fg outline-none placeholder:text-faint">
+    <div id="hits" class="scroll-thin max-h-[55vh] overflow-y-auto"></div>
+    <div class="flex gap-3.5 border-t border-brd bg-surface px-4 py-2 text-[0.72rem] text-faint">
+      <span><span class="kbd">↑↓</span> navegar</span>
+      <span><span class="kbd">↵</span> abrir</span>
+      <span><span class="kbd">esc</span> fechar</span>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ==================================================================
+   Estrutura da navegação. A ordem define a sidebar e o anterior/próximo.
+   ================================================================== */
+// ['Titulo visivel', 'pasta-em-pages', [['id-da-pagina', 'Titulo visivel'], ...]]
+var NAV = [
+  ['Começar', 'getting-started', [
+    ['introduction', 'O que é'], ['installation', 'Instalação'],
+    ['quick-start', 'Primeira leitura']
+  ]],
+  ['Usando', 'usage', [
+    ['read', 'Ler o peso'], ['read-stable', 'Leitura estável'],
+    ['watch', 'Monitorar'], ['self-checkout', 'Preço/kg e Self-Checkout'],
+    ['simulator', 'Simulador'], ['list-ports', 'Listar portas'],
+    ['probe-models', 'Descobrir o modelo'], ['cancel', 'Cancelar com AbortSignal']
+  ]],
+  ['Configuração', 'configuration', [
+    ['bridge', 'Opções da balança'], ['profiles', 'Perfis'],
+    ['fixes', 'Correções (FIX)'], ['weight-options', 'Divisor, posição e peso mínimo'],
+    ['timeouts', 'Tempos']
+  ]],
+  ['Referência', 'reference', [
+    ['models', 'Modelos'], ['weight-reading', 'WeightReading'],
+    ['status-messages', 'Status e mensagens'], ['errors', 'Erros'],
+    ['ports', 'Portas aceitas'], ['protocol-entry', 'Entrada protocol']
+  ]],
+  ['Problemas', 'troubleshooting', [
+    ['port-busy', 'Porta ocupada'], ['no-data', 'Nada chega'],
+    ['garbage', 'Chega lixo'], ['dependency-missing', 'serialport no Electron']
+  ]]
+];
+
+var PAGES = [], TITLE = {}, GROUP = {};
+NAV.forEach(function (g) {
+  g[2].forEach(function (p) { PAGES.push(p[0]); TITLE[p[0]] = p[1]; GROUP[p[0]] = g[0]; });
+});
+
+(function buildSidebar() {
+  var html = '';
+  NAV.forEach(function (g) {
+    html += '<div class="nav-sec"><h4>' + g[0] + '</h4>';
+    g[2].forEach(function (p) {
+      html += '<a class="nav-link" href="#' + p[0] + '" data-page="' + p[0] + '">' + p[1] + '</a>';
+    });
+    html += '</div>';
+  });
+  document.getElementById('sidebar').innerHTML = html;
+})();
+
+/* ==================================================================
+   Realce de sintaxe (opera sobre textContent)
+   ================================================================== */
+(function () {
+  var PHP_KW = ('abstract and array as break callable case catch class clone const continue declare default do echo ' +
+    'else elseif empty enddeclare endfor endforeach endif endswitch endwhile enum extends final finally fn for foreach ' +
+    'function global goto if implements include include_once instanceof insteadof interface isset list match namespace ' +
+    'new or print private protected public readonly require require_once return static switch throw trait try unset ' +
+    'use var while xor yield int float string bool array void mixed never object callable iterable self parent null ' +
+    'true false').split(' ');
+
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function w(c, s) { return '<span class="' + c + '">' + esc(s) + '</span>'; }
+
+  function php(src) {
+    var out = '', i = 0, n = src.length, kw = {};
+    PHP_KW.forEach(function (k) { kw[k] = 1; });
+    while (i < n) {
+      var c = src[i];
+      if (c === '/' && src[i + 1] === '/') { var k = src.indexOf('\n', i); k = k < 0 ? n : k; out += w('t-com', src.slice(i, k)); i = k; continue; }
+      if (c === '#' && src[i + 1] !== '[') { var k2 = src.indexOf('\n', i); k2 = k2 < 0 ? n : k2; out += w('t-com', src.slice(i, k2)); i = k2; continue; }
+      if (c === '/' && src[i + 1] === '*') { var j = src.indexOf('*/', i + 2); j = j < 0 ? n - 2 : j; out += w('t-com', src.slice(i, j + 2)); i = j + 2; continue; }
+      if (c === '$') {
+        var mv = /^\$[A-Za-z_][A-Za-z_0-9]*/.exec(src.slice(i));
+        if (mv) { out += w('t-id', mv[0]); i += mv[0].length; continue; }
+      }
+      if (c === "'") {
+        var j2 = i + 1;
+        while (j2 < n) { if (src[j2] === '\\') { j2 += 2; continue; } if (src[j2] === "'") break; j2++; }
+        out += w('t-str', src.slice(i, Math.min(j2 + 1, n))); i = j2 + 1; continue;
+      }
+      if (c === '"') {
+        var j3 = i + 1;
+        while (j3 < n) { if (src[j3] === '\\') { j3 += 2; continue; } if (src[j3] === '"') break; j3++; }
+        out += w('t-str', src.slice(i, Math.min(j3 + 1, n))); i = j3 + 1; continue;
+      }
+      if (/[0-9]/.test(c) && !/[A-Za-z_0-9]/.test(src[i - 1] || '')) {
+        var m2 = /^[0-9][0-9_.]*/.exec(src.slice(i)); out += w('t-num', m2[0]); i += m2[0].length; continue;
+      }
+      if (/[A-Za-z_\\]/.test(c)) {
+        var m3 = /^[A-Za-z_\\][A-Za-z_0-9\\]*/.exec(src.slice(i))[0];
+        var bare = m3.replace(/^\\+/, '');
+        var last = bare.split('\\').pop();
+        if (kw[bare.toLowerCase()]) out += w('t-kw', m3);
+        else if (/^[A-Z]/.test(last)) out += w('t-id', m3);
+        else out += esc(m3);
+        i += m3.length; continue;
+      }
+      out += esc(c); i++;
+    }
+    return out;
+  }
+
+  var TS_KW = ('abstract as async await break case catch class const continue declare default delete do else enum ' +
+    'export extends false finally for from function if implements import in instanceof interface keyof let new null ' +
+    'of private protected public readonly return satisfies static super switch this throw true try type typeof ' +
+    'undefined var void while yield string number boolean unknown never any').split(' ');
+
+  // TypeScript: comentario, texto ('', "", ``), numero, palavra-chave e tipo (inicial maiuscula)
+  function ts(src) {
+    var out = '', i = 0, n = src.length, kw = {};
+    TS_KW.forEach(function (k) { kw[k] = 1; });
+    while (i < n) {
+      var c = src[i];
+      if (c === '/' && src[i + 1] === '/') { var k = src.indexOf('\n', i); k = k < 0 ? n : k; out += w('t-com', src.slice(i, k)); i = k; continue; }
+      if (c === '/' && src[i + 1] === '*') { var j = src.indexOf('*/', i + 2); j = j < 0 ? n - 2 : j; out += w('t-com', src.slice(i, j + 2)); i = j + 2; continue; }
+      if (c === "'" || c === '"' || c === '`') {
+        var j2 = i + 1;
+        while (j2 < n) { if (src[j2] === '\\') { j2 += 2; continue; } if (src[j2] === c) break; j2++; }
+        out += w('t-str', src.slice(i, Math.min(j2 + 1, n))); i = j2 + 1; continue;
+      }
+      if (/[0-9]/.test(c) && !/[A-Za-z_0-9$]/.test(src[i - 1] || '')) {
+        var m2 = /^(0x[0-9a-fA-F_]+|[0-9][0-9_.]*)/.exec(src.slice(i)); out += w('t-num', m2[0]); i += m2[0].length; continue;
+      }
+      if (/[A-Za-z_$]/.test(c)) {
+        var m3 = /^[A-Za-z_$][A-Za-z_0-9$]*/.exec(src.slice(i))[0];
+        if (kw[m3] && src[i - 1] !== '.') out += w('t-kw', m3);
+        else if (/^[A-Z]/.test(m3)) out += w('t-id', m3);
+        else out += esc(m3);
+        i += m3.length; continue;
+      }
+      out += esc(c); i++;
+    }
+    return out;
+  }
+
+  function json(src) {
+    var out = '', i = 0, n = src.length;
+    while (i < n) {
+      var c = src[i];
+      if (c === '/' && src[i + 1] === '/') { var k = src.indexOf('\n', i); k = k < 0 ? n : k; out += w('t-com', src.slice(i, k)); i = k; continue; }
+      if (c === '"') {
+        var j = i + 1;
+        while (j < n && !(src[j] === '"' && src[j - 1] !== '\\')) j++;
+        out += w(/^\s*:/.test(src.slice(j + 1)) ? 't-id' : 't-str', src.slice(i, j + 1)); i = j + 1; continue;
+      }
+      if (/[0-9]/.test(c) && !/[A-Za-z_0-9]/.test(src[i - 1] || '')) { var m = /^[0-9.]+/.exec(src.slice(i)); out += w('t-num', m[0]); i += m[0].length; continue; }
+      if (/[a-z]/.test(c)) { var m2 = /^[a-z]+/.exec(src.slice(i))[0]; out += /^(true|false|null)$/.test(m2) ? w('t-kw', m2) : esc(m2); i += m2.length; continue; }
+      out += esc(c); i++;
+    }
+    return out;
+  }
+
+  function sh(src) {
+    return esc(src)
+      .replace(/^(#.*)$/gm, '<span class="t-com">$1</span>')
+      .replace(/(^|\n)([a-z][a-z0-9:_-]*)/g, '$1<span class="t-kw">$2</span>')
+      .replace(/(\s--[a-z][a-z0-9-]*)/g, '<span class="t-ph">$1</span>');
+  }
+
+  var FN = { ts: ts, php: php, json: json, sh: sh };
+  document.querySelectorAll('pre[data-lang]').forEach(function (pre) {
+    var fn = FN[pre.dataset.lang];
+    if (fn) pre.innerHTML = fn(pre.textContent);
+  });
+})();
+
+/* ==================================================================
+   Cabeçalho do bloco de código: rótulo e o botão copiar
+   ================================================================== */
+(function () {
+  var LABEL = { ts: 'TypeScript', php: 'PHP', json: 'JSON', sh: 'Shell', out: 'Saída' };
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>';
+
+  document.querySelectorAll('.code').forEach(function (box) {
+    if (box.querySelector('.code-head')) return;
+    var first = box.querySelector('pre');
+    if (!first) return;
+    var left = '<span class="code-lang">' + (LABEL[first.dataset.lang] || 'Código') + '</span>';
+    var head = document.createElement('div');
+    head.className = 'code-head';
+    head.innerHTML = left + '<button class="copy" title="Copiar" aria-label="Copiar código">' + ICON + '</button>';
+    box.insertBefore(head, box.firstChild);
+  });
+
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('.copy');
+    if (!btn) return;
+    var box = btn.closest('.code');
+    var pre = box.querySelector('pre');
+    if (!pre || !navigator.clipboard) return;
+    navigator.clipboard.writeText(pre.textContent).then(function () {
+      btn.classList.add('done');
+      setTimeout(function () { btn.classList.remove('done'); }, 1200);
+    });
+  });
+})();
+
+/* ==================================================================
+   Tema
+   ================================================================== */
+(function () {
+  var root = document.documentElement;
+  // Escuro e o padrao; so o claro escolhido na mao sobrevive ao recarregar.
+  var saved = null;
+  try { saved = localStorage.getItem('cqscale-theme'); } catch (e) {}
+  root.classList.toggle('dark', saved !== 'light');
+  document.getElementById('theme-btn').addEventListener('click', function () {
+    var dark = !root.classList.contains('dark');
+    root.classList.toggle('dark', dark);
+    try { localStorage.setItem('cqscale-theme', dark ? 'dark' : 'light'); } catch (e) {}
+  });
+})();
+
+/* ==================================================================
+   Roteador (#pagina ou #pagina/ancora)
+   ================================================================== */
+var Router = (function () {
+  var crumb = document.getElementById('crumb');
+  var current = null;
+  var TOP = 76;
+
+  // O build prefixa o id de cada titulo com "<pagina>__"; o link curto que o
+  // usuario ve (#pagina/ancora) usa o nome sem prefixo.
+  function shortId(page, id) {
+    return id.indexOf(page + '__') === 0 ? id.slice(page.length + 2) : id;
+  }
+
+  function buildToc(page) {
+    var el = document.getElementById(page);
+    var heads = el ? el.querySelectorAll('h2[id], h3[id]') : [];
+    var html = '';
+    heads.forEach(function (h) {
+      html += '<a class="toc-link' + (h.tagName === 'H3' ? ' lvl3' : '') +
+        '" href="#' + page + '/' + shortId(page, h.id) +
+        '" data-target="' + h.id + '">' + h.textContent.trim() + '</a>';
+    });
+    document.getElementById('toc').innerHTML = html;
+    document.getElementById('toc-inline').innerHTML = html;
+    document.getElementById('toc-col').style.visibility = html ? '' : 'hidden';
+    document.getElementById('toc-inline-box').style.display = html ? '' : 'none';
+  }
+
+  function buildPager(page) {
+    var el = document.getElementById(page);
+    if (!el) return;
+    var old = el.querySelector('.pager');
+    if (old) old.remove();
+    var i = PAGES.indexOf(page), prev = PAGES[i - 1], next = PAGES[i + 1], html = '<div class="pager">';
+    html += prev ? '<a class="pager-link" href="#' + prev + '"><span class="dir">← Anterior</span><span class="ttl">' + TITLE[prev] + '</span></a>' : '<span></span>';
+    html += next ? '<a class="pager-link next" href="#' + next + '"><span class="dir">Próximo →</span><span class="ttl">' + TITLE[next] + '</span></a>' : '<span></span>';
+    document.getElementById(page).insertAdjacentHTML('beforeend', html + '</div>');
+  }
+
+  function show(page, anchor, instant) {
+    if (!TITLE[page]) page = PAGES[0];
+    if (page !== current) {
+      document.querySelectorAll('.page').forEach(function (p) { p.classList.toggle('hidden', p.id !== page); });
+      document.querySelectorAll('.nav-link').forEach(function (a) { a.classList.toggle('active', a.dataset.page === page); });
+      crumb.innerHTML = '<span>Docs</span><span class="text-brds">/</span><span>' + GROUP[page] +
+        '</span><span class="text-brds">/</span><span class="text-muted">' + TITLE[page] + '</span>';
+      document.title = TITLE[page] + " · cq-scale";
+      buildToc(page);
+      buildPager(page);
+      current = page;
+      var act = document.querySelector('.nav-link.active');
+      if (act && window.innerWidth >= 1024) {
+        var b = act.getBoundingClientRect();
+        if (b.top < 90 || b.bottom > window.innerHeight - 20) act.scrollIntoView({ block: 'center' });
+      }
+    }
+    if (anchor) {
+      var t = document.getElementById(page + '__' + anchor) || document.getElementById(anchor);
+      if (t) {
+        window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - TOP, behavior: instant ? 'auto' : 'smooth' });
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function fromHash(instant) {
+    var parts = location.hash.replace(/^#/, '').split('/');
+    show(parts[0] || PAGES[0], parts[1], instant);
+  }
+
+  window.addEventListener('hashchange', function () { fromHash(false); });
+  return { fromHash: fromHash, show: show };
+})();
+
+Router.fromHash(true);
+
+/* --------------------------------------------- TOC ativa durante o scroll */
+(function () {
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var page = document.querySelector('.page:not(.hidden)');
+    if (!page) return;
+    var heads = page.querySelectorAll('h2[id], h3[id]'), best = null;
+    heads.forEach(function (h) { if (h.getBoundingClientRect().top <= 110) best = h; });
+    if (!best && heads.length) best = heads[0];
+    document.querySelectorAll('.toc-link').forEach(function (a) {
+      a.classList.toggle('active', !!best && a.dataset.target === best.id);
+    });
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('hashchange', function () { setTimeout(update, 150); });
+  setTimeout(update, 200);
+})();
+
+/* ==================================================================
+   Gaveta em telas estreitas
+   ================================================================== */
+(function () {
+  var side = document.getElementById('sidebar'), scrim = document.getElementById('scrim');
+  function close() { side.classList.add('-translate-x-full'); scrim.classList.add('hidden'); }
+  function open() { side.classList.remove('-translate-x-full'); scrim.classList.remove('hidden'); }
+  document.getElementById('menu-btn').addEventListener('click', function () {
+    if (side.classList.contains('-translate-x-full')) open(); else close();
+  });
+  scrim.addEventListener('click', close);
+  side.addEventListener('click', function (ev) { if (ev.target.tagName === 'A' && window.innerWidth < 1024) close(); });
+  window.addEventListener('resize', function () { if (window.innerWidth >= 1024) { scrim.classList.add('hidden'); } });
+})();
+
+/* ==================================================================
+   Busca
+   ================================================================== */
+(function () {
+  var overlay = document.getElementById('overlay'), input = document.getElementById('q'), hits = document.getElementById('hits');
+  var index = [], shown = [], sel = -1;
+
+  function nearestHeading(el) {
+    var node = el.closest('.table-wrap') || el;
+    while (node) {
+      var prev = node.previousElementSibling;
+      while (prev) {
+        if (/^H[234]$/.test(prev.tagName)) return prev;
+        prev = prev.previousElementSibling;
+      }
+      node = node.parentElement;
+      if (!node || node.tagName === 'ARTICLE') return null;
+    }
+    return null;
+  }
+
+  function short(page, id) {
+    return id.indexOf(page + '__') === 0 ? id.slice(page.length + 2) : id;
+  }
+
+  function build() {
+    document.querySelectorAll('.page').forEach(function (page) {
+      index.push({ label: TITLE[page.id], ctx: GROUP[page.id], href: '#' + page.id, mono: false, rank: -12 });
+      page.querySelectorAll('h2[id], h3[id]').forEach(function (h) {
+        index.push({
+          label: h.textContent.trim(), ctx: TITLE[page.id],
+          href: '#' + page.id + '/' + short(page.id, h.id), mono: false, rank: -2
+        });
+      });
+      page.querySelectorAll('table.api tbody tr').forEach(function (tr) {
+        var code = tr.querySelector('td:first-child code');
+        if (!code) return;
+        var h = nearestHeading(tr);
+        index.push({
+          label: code.textContent.trim(),
+          ctx: h ? h.textContent.trim() : TITLE[page.id],
+          href: '#' + page.id + (h && h.id ? '/' + short(page.id, h.id) : ''),
+          mono: true, rank: 0, row: tr
+        });
+      });
+    });
+  }
+
+  function score(it, q) {
+    var p = it.label.toLowerCase().indexOf(q);
+    if (p < 0) return -1;
+    return (p === 0 ? 0 : 40) + p + it.rank + (it.mono ? 0 : 2);
+  }
+
+  function render() {
+    hits.innerHTML = shown.length
+      ? shown.map(function (it, i) {
+          return '<a class="hit" href="' + it.href + '" data-i="' + i + '">' +
+            '<span class="hit-label' + (it.mono ? ' mono' : '') + '">' + it.label + '</span>' +
+            '<span class="hit-ctx">' + it.ctx + '</span></a>';
+        }).join('')
+      : '<div class="px-4 py-4 text-[0.86rem] text-faint">Nada encontrado.</div>';
+  }
+
+  function search() {
+    var q = input.value.trim().toLowerCase();
+    sel = -1;
+    if (q.length < 2) { shown = []; hits.innerHTML = ''; return; }
+    shown = index.map(function (it) { return { it: it, s: score(it, q) }; })
+      .filter(function (r) { return r.s >= 0; })
+      .sort(function (a, b) { return a.s - b.s; })
+      .slice(0, 30).map(function (r) { return r.it; });
+    render();
+  }
+
+  function open() { overlay.classList.remove('hidden'); input.value = ''; hits.innerHTML = ''; shown = []; setTimeout(function () { input.focus(); }, 10); }
+  function close() { overlay.classList.add('hidden'); }
+
+  function go(it) {
+    if (!it) return;
+    close();
+    if (location.hash === it.href) Router.fromHash(false); else location.hash = it.href;
+    if (it.row) {
+      setTimeout(function () {
+        it.row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        it.row.classList.remove('flash'); void it.row.offsetWidth; it.row.classList.add('flash');
+      }, 170);
+    }
+  }
+
+  document.getElementById('search-btn').addEventListener('click', open);
+  input.addEventListener('input', search);
+  input.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') { close(); return; }
+    if (!shown.length) return;
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+      ev.preventDefault();
+      sel += ev.key === 'ArrowDown' ? 1 : -1;
+      if (sel < 0) sel = shown.length - 1;
+      if (sel >= shown.length) sel = 0;
+      hits.querySelectorAll('a').forEach(function (a, i) { a.classList.toggle('sel', i === sel); });
+      var cur = hits.querySelector('a.sel');
+      if (cur) cur.scrollIntoView({ block: 'nearest' });
+    }
+    if (ev.key === 'Enter') { ev.preventDefault(); go(shown[sel < 0 ? 0 : sel]); }
+  });
+  hits.addEventListener('click', function (ev) {
+    var a = ev.target.closest('a');
+    if (!a) return;
+    ev.preventDefault();
+    go(shown[parseInt(a.dataset.i, 10)]);
+  });
+  overlay.addEventListener('click', function (ev) { if (ev.target === overlay) close(); });
+  document.addEventListener('keydown', function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') { ev.preventDefault(); open(); }
+    if (ev.key === '/' && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { ev.preventDefault(); open(); }
+  });
+
+  build();
+})();
+</script>
+</body>
+</html>

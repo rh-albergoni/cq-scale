@@ -1,0 +1,12 @@
+{
+  "Descricao": "posições 4-10, sem estados",
+  "Modelo": "balMicheletti",
+  "SolicitarPeso": true,
+  "Respostas": [
+    "02 41 42 30 30 31 2E 32 35 30",
+    "02 41 42 30 30 30 2E 30 30 30",
+    "02 41 42 49 49 49 49 49 49 49",
+    "02 41 42 2D 30 31 2E 32 35 30",
+    "41 42"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "name": "cq-scale-demo",
+  "productName": "cq-scale Demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo para descobrir e testar balanças com o cq-scale",
+  "main": "main.cjs",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "exe": "electron-builder --win portable --x64",
+    "appimage": "electron-builder --linux AppImage --x64"
+  },
+  "dependencies": {
+    "serialport": "^13.0.0"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "br.com.cq.scale.demo",
+    "artifactName": "cq-scale-demo-${version}.${ext}",
+    "directories": {
+      "output": "release"
+    },
+    "npmRebuild": false,
+    "asar": true,
+    "asarUnpack": [
+      "**/node_modules/@serialport/**"
+    ],
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "renderer/**",
+      "package.json",
+      {
+        "from": "../../dist",
+        "to": "lib",
+        "filter": [
+          "index.cjs"
+        ]
+      }
+    ],
+    "win": {
+      "target": "portable",
+      "signAndEditExecutable": false,
+      "files": [
+        "!node_modules/@serialport/bindings-cpp/prebuilds/{android,darwin,linux,win32-ia32,win32-arm64}*/**"
+      ]
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Utility",
+      "files": [
+        "!node_modules/@serialport/bindings-cpp/prebuilds/{android,darwin,win32,linux-arm}*/**"
+      ]
+    },
+    "portable": {
+      "artifactName": "cq-scale-demo-${version}.exe"
+    }
+  }
+}

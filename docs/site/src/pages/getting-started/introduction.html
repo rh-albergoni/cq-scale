@@ -1,0 +1,48 @@
+<article>
+<h1>O que é</h1>
+<p class="subtitle">Um pacote TypeScript que pede o peso para a balança do checkout e devolve uma leitura tipada.</p>
+
+<h2 id="what-it-does">O que o pacote faz</h2>
+<p>O <code>cq-scale</code> conversa com 40 modelos de balança pela serial ou pela rede. Ele manda o pedido do modelo, junta os bytes da resposta, interpreta o quadro e devolve um <a href="#weight-reading"><code>WeightReading</code></a>:</p>
+<div class="code"><pre data-lang="out">{ status: 'ok', kg: 1.25, kgText: '1.250', message: 'Peso lido.', ... }</pre></div>
+<ul>
+<li><code>status</code> diz o que aconteceu: <code>ok</code>, <code>unstable</code>, <code>negative</code>, <code>overload</code>, <code>not-ready</code>, <code>no-response</code> ou <code>invalid</code>.</li>
+<li><code>kgText</code> é o número exatamente como a balança mandou. Nada de arredondar.</li>
+<li><code>message</code> é o texto em pt-BR para mostrar ao operador.</li>
+</ul>
+<p>Além da leitura simples, o pacote traz <a href="#read-stable">leitura estável</a>, <a href="#watch">monitor</a>, fila por porta, <a href="#self-checkout">preço por quilo</a> e um <a href="#simulator">simulador</a> para testar sem balança.</p>
+
+<h2 id="what-it-does-not">O que o pacote não faz</h2>
+<ul>
+<li><strong>Não decide regra de venda.</strong> Peso abaixo do mínimo, produto pesável, o que fazer com instável: quem decide é o app.</li>
+<li><strong>Não tira média nem "estabiliza" número.</strong> Uma média de 1,240 e 1,260 dá um peso que a balança nunca mostrou. Para esperar o peso parar existe o <code>readStable</code>, que compara leituras iguais.</li>
+<li><strong>Não abre porta sozinho.</strong> Nada acontece no <code>import</code> nem no <code>make()</code>. A porta abre no <code>open()</code> ou na primeira leitura.</li>
+<li><strong>Não conhece nenhum app.</strong> Nada de Electron, variável de ambiente ou arquivo de configuração. Tudo chega pelas opções.</li>
+</ul>
+
+<h2 id="who-decides">Quem decide o quê</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Pacote</th><th>App</th></tr></thead>
+<tbody>
+<tr><td>Formato do pedido e do quadro de cada modelo</td><td>Qual modelo e qual porta usar</td></tr>
+<tr><td>Classificar a leitura (<code>status</code>)</td><td>O que fazer com cada <code>status</code></td></tr>
+<tr><td>Marcar <code>belowMin</code> quando o peso fica abaixo de <code>minKg</code></td><td>Bloquear ou não a venda</td></tr>
+<tr><td>Uma leitura por vez em cada porta</td><td>Quando abrir e quando fechar a porta</td></tr>
+<tr><td>Mensagem pt-BR padrão</td><td>Trocar o texto, se quiser</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="entries">Duas entradas</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Entrada</th><th>O que tem</th><th>Onde roda</th></tr></thead>
+<tbody>
+<tr><td><code>cq-scale</code></td><td>Tudo: <code>ScaleLib</code>, sessão, transportes, <code>listPorts</code> e o que a outra entrada tem</td><td>Node 20+ e processo principal do Electron</td></tr>
+<tr><td><code>cq-scale/protocol</code></td><td>Só a parte pura: modelos, pedido, quadro, intérprete, simulador de respostas, mensagens e erros</td><td>Qualquer JavaScript (navegador, worker)</td></tr>
+</tbody>
+</table>
+</div>
+<p>No PDV com Electron use só <code>cq-scale</code>. A entrada pura existe para quem precisa interpretar bytes sem Node. Veja <a href="#protocol-entry">Entrada protocol</a>.</p>
+</article>

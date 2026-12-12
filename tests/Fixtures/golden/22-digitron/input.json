@@ -1,0 +1,14 @@
+{
+  "Descricao": "STX..ETX com /100 e -9 no lixo",
+  "Modelo": "balDigitron",
+  "SolicitarPeso": true,
+  "Respostas": [
+    "02 30 31 32 35 30 03",
+    "02 30 30 30 30 30 03",
+    "02 49 49 49 49 49 03",
+    "02 4E 4E 4E 4E 4E 03",
+    "02 53 53 53 53 53 03",
+    "02 3F 3F 03",
+    ""
+  ]
+}

@@ -1,0 +1,18 @@
+<article>
+<h1>Chega lixo</h1>
+<p class="subtitle"><code>invalid</code>: bytes chegam, mas não formam um quadro do modelo.</p>
+
+<h2 id="speed-parity">Velocidade ou paridade</h2>
+<p>É a causa mais comum. Com a velocidade ou a paridade errada, os bytes chegam trocados e nenhum modelo entende. Sinais típicos no <code>hex</code> do <code>logger</code>:</p>
+<ul>
+<li>bytes altos e aleatórios (<code>F8</code>, <code>E0</code>, <code>FE</code>) no lugar de dígitos (<code>30</code> a <code>39</code>): velocidade errada,</li>
+<li>dígitos quase certos, mas alguns com o bit de cima ligado (<code>B1</code> no lugar de <code>31</code>): paridade ou bits de dados errados (7E1 contra 8N1).</li>
+</ul>
+<p>Confira no menu da balança e passe em <code>serial</code> (veja <a href="#bridge/serial">Serial</a>).</p>
+
+<h2 id="wrong-model">Modelo errado</h2>
+<p>Se os bytes parecem um quadro limpo (dígitos entre <code>02</code> e <code>03</code>, ou terminando em <code>0D</code>) e mesmo assim dá <code>invalid</code>, o modelo pode estar errado. Copie o <code>hex</code> e use <a href="#probe-models"><code>probeModels()</code></a> para ver quem lê aquilo.</p>
+
+<h2 id="partial">Quadro pela metade</h2>
+<p>No perfil <code>recommended</code>, um quadro que não chegou inteiro no tempo dá <code>invalid</code> em vez de um peso errado (FIX-01). Se acontece sempre, aumente o <code>readMs</code>. Se acontece às vezes, é ruído no cabo ou balança contínua configurada como sob demanda.</p>
+</article>

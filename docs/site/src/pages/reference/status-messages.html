@@ -1,0 +1,34 @@
+<article>
+<h1>Status e mensagens</h1>
+<p class="subtitle">Os sete <code>status</code> de uma leitura e o texto que vai em <code>message</code>.</p>
+
+<h2 id="table">Tabela</h2>
+<p>Gerada do código (<code>WeightStatus</code> e <code>ScaleMessages</code>).</p>
+<!-- gen:messages -->
+<div class="table-wrap">
+<table>
+<thead><tr><th><code>status</code></th><th><code>message</code></th></tr></thead>
+<tbody>
+<tr><td><code>ok</code></td><td>Peso lido.</td></tr>
+<tr><td><code>unstable</code></td><td>Balança instável. Espere o peso parar.</td></tr>
+<tr><td><code>negative</code></td><td>Peso negativo. Zere a balança.</td></tr>
+<tr><td><code>overload</code></td><td>Peso acima do limite da balança.</td></tr>
+<tr><td><code>not-ready</code></td><td>Balança ainda não está pronta. Espere alguns segundos.</td></tr>
+<tr><td><code>no-response</code></td><td>A balança não respondeu. Confira o cabo, a porta e se ela está ligada.</td></tr>
+<tr><td><code>invalid</code></td><td>Resposta da balança não reconhecida. Confira o modelo e a velocidade da porta.</td></tr>
+<tr><td><code>ok</code> com 0 kg</td><td>Coloque o produto na balança.</td></tr>
+</tbody>
+</table>
+</div>
+<!-- /gen:messages -->
+<p>Compare pelo valor (<code>reading.status === 'ok'</code>) ou pela constante (<code>WeightStatus.OK</code>). Os dois são o mesmo texto.</p>
+
+<h2 id="empty-plate">Prato vazio</h2>
+<p>A balança não diferencia prato vazio de um ruído em zero. Por isso 0 kg é <code>ok</code>, com a mensagem pedindo o produto. O app decide se aceita 0 kg (quase nunca aceita).</p>
+
+<h2 id="custom-text">Trocar o texto</h2>
+<p>As mensagens ficam em <code>ScaleMessages</code>. Para usar outro texto, monte o seu pelo <code>status</code> e ignore o <code>message</code>:</p>
+<div class="code"><pre data-lang="ts">const TEXT: Partial&lt;Record&lt;WeightStatus, string&gt;&gt; = { unstable: 'Aguarde o peso estabilizar.' };
+showMessage(TEXT[reading.status] ?? reading.message);</pre></div>
+<p><code>formatMessage(template, params)</code> troca cada <code>:nome</code> pelo valor, como o pacote faz nas mensagens de erro.</p>
+</article>

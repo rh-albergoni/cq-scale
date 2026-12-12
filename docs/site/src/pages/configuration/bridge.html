@@ -1,0 +1,78 @@
+<article>
+<h1>Opções da balança</h1>
+<p class="subtitle">Tudo o que <code>ScaleLib.make()</code> aceita. Só <code>model</code> e <code>port</code> (ou <code>transport</code>) são obrigatórios.</p>
+
+<h2 id="example">Exemplo completo</h2>
+<div class="code"><pre data-lang="ts">import { ScaleLib } from 'cq-scale';
+
+const scale = ScaleLib.make({
+  model: 'toledo',
+  port: 'COM3',
+  serial: { baudRate: 9600, dataBits: 8, parity: 'none', stopBits: 1, handshake: 'none' },
+  profile: 'recommended',
+  fixes: { 'FIX-05': false },
+  timeouts: { readMs: 1000, connectMs: 3000 },
+  divisor: 1,
+  minKg: 0.005,
+  logger: (level, msg, data) =&gt; console.log(level, msg, data),
+});</pre></div>
+<p><code>make()</code> confere as opções de uma vez e junta os problemas num <code>INVALID_CONFIG</code> só. Erro em <code>fixes</code> ou <code>position</code> vem num <code>INVALID_CONFIG</code> à parte. Nenhuma porta abre ali.</p>
+
+<h2 id="fields">Campos</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Campo</th><th>Padrão</th><th>O que é</th></tr></thead>
+<tbody>
+<tr><td><code>model</code></td><td>obrigatório</td><td>Nome estável do modelo (<code>'toledo'</code>). Veja <a href="#models">Modelos</a>.</td></tr>
+<tr><td><code>port</code></td><td>obrigatório sem <code>transport</code></td><td><code>COM3</code>, <code>/dev/ttyUSB0</code>, <code>TCP:192.168.0.50:4001</code> ou <code>SIM:toledo</code>. Veja <a href="#ports">Portas aceitas</a>.</td></tr>
+<tr><td><code>transport</code></td><td>nenhum</td><td>Transporte do próprio app. Ganha de <code>port</code>. Veja <a href="#bridge/transport">abaixo</a>.</td></tr>
+<tr><td><code>serial</code></td><td>o do modelo</td><td>Velocidade, bits, paridade, parada e controle de fluxo. Só o que você passar troca.</td></tr>
+<tr><td><code>profile</code></td><td><code>'recommended'</code></td><td><code>'compat'</code> lê igual ao sistema antigo. Veja <a href="#profiles">Perfis</a>.</td></tr>
+<tr><td><code>fixes</code></td><td>nenhum</td><td>Liga (<code>true</code>) ou desliga (<code>false</code>) uma correção por cima do perfil. Veja <a href="#fixes">Correções</a>.</td></tr>
+<tr><td><code>timeouts</code></td><td><code>{ readMs: 1000, connectMs: 3000 }</code></td><td>Veja <a href="#timeouts">Tempos</a>.</td></tr>
+<tr><td><code>divisor</code></td><td><code>1</code></td><td>Potência de 10 para balança que manda inteiro. Veja <a href="#weight-options">Divisor, posição e peso mínimo</a>.</td></tr>
+<tr><td><code>position</code></td><td>nenhuma</td><td>Onde está o peso no quadro (Genérica, Nenhuma, Marte, Libratek e Lenke).</td></tr>
+<tr><td><code>minKg</code></td><td><code>0</code></td><td>Peso abaixo disso marca <code>belowMin: true</code>. Mais nada muda.</td></tr>
+<tr><td><code>logger</code></td><td>nenhum</td><td>Função <code>(level, msg, data)</code>. Veja <a href="#bridge/logger">abaixo</a>.</td></tr>
+<tr><td><code>deps</code></td><td><code>{}</code></td><td><code>{ serialport }</code> já carregado pelo app. Veja <a href="#installation/electron">No Electron</a>.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="serial">Serial</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Campo</th><th>Valores aceitos</th></tr></thead>
+<tbody>
+<tr><td><code>baudRate</code></td><td>1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200</td></tr>
+<tr><td><code>dataBits</code></td><td>7 ou 8</td></tr>
+<tr><td><code>parity</code></td><td><code>'none'</code>, <code>'even'</code>, <code>'odd'</code>, <code>'mark'</code>, <code>'space'</code></td></tr>
+<tr><td><code>stopBits</code></td><td>1, 1.5 ou 2</td></tr>
+<tr><td><code>handshake</code></td><td><code>'none'</code>, <code>'xon-xoff'</code>, <code>'rts-cts'</code>, <code>'dtr-dsr'</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>O padrão de cada modelo está em <a href="#models">Modelos</a>. Mude só quando a balança foi configurada diferente no menu dela.</p>
+
+<h2 id="logger">Logger</h2>
+<p>O pacote não escreve em console nem em arquivo. Passe uma função e ele avisa o que fez:</p>
+<div class="code"><pre data-lang="out">debug read.start { port: 'SIM:toledo', model: 'toledo', hex: '05' }
+info read.done { status: 'ok', hex: '02 30 30 32 35 30 03' }</pre></div>
+<p>O <code>hex</code> do <code>read.start</code> é o pedido e o do <code>read.done</code> é o quadro lido. É o que você precisa para investigar uma balança que não lê (veja <a href="#garbage">Chega lixo</a>). Outros eventos: <code>price.done</code>, <code>watch.error</code> e <code>watch.callback</code> (a sua função do monitor lançou erro).</p>
+
+<h2 id="transport">Transporte próprio</h2>
+<p>Para Bluetooth, Web Serial ou o SDK de um fabricante, implemente <code>ScaleTransport</code> e passe em <code>transport</code>. A sessão continua cuidando de pedido, quadro, fila e leitura estável:</p>
+<div class="code"><pre data-lang="ts">import type { ScaleTransport } from 'cq-scale';
+
+class MyTransport implements ScaleTransport {
+  readonly id = 'BT:balanca-1';   // chave da fila por porta
+  get isOpen() { return this.connected; }
+  async open() { /* conecta */ }
+  async write(bytes: Uint8Array) { /* manda */ }
+  onData(listener: (bytes: Uint8Array) =&gt; void) { /* registra */ return () =&gt; {}; }
+  async flush() { /* descarta o que está esperando */ }
+  async close() { /* desconecta */ }
+  private connected = false;
+}</pre></div>
+<p><code>isOpen</code> precisa ficar <code>false</code> quando a conexão cai sozinha. É assim que a sessão sabe que precisa reabrir.</p>
+</article>

@@ -1,0 +1,7 @@
+{
+  "Descricao": "EnviarPrecoKg 12345,67: 7 dígitos, PadLeft corta",
+  "Modelo": "balToledo",
+  "EnviarPrecoKg": "12345.67",
+  "SolicitarPeso": false,
+  "Respostas": []
+}

@@ -1,0 +1,13 @@
+{
+  "Descricao": "texto ESC com 'PESO:' (* estável, espaço instável)",
+  "Modelo": "balUrano",
+  "SolicitarPeso": true,
+  "Respostas": [
+    "1B 54 31 1B 41 31 33 1B 4E 30 1B 53 32 1B 44 34 1B 51 31 39 33 1B 42 20 2A 20 50 45 53 4F 3A 20 35 2C 31 30 6B 67 1B 45 1B 50 30",
+    "1B 42 20 2A 20 50 45 53 4F 3A 20 30 2C 30 30 6B 67 1B 45",
+    "1B 42 20 20 20 50 45 53 4F 3A 20 35 2C 31 30 6B 67 1B 45",
+    "1B 42 20 2A 20 50 45 53 4F 3A 2D 35 2C 31 30 6B 67 1B 45",
+    "1B 42 20 2A 20 50 45 53 4F 3A 20 2D 35 2C 31 30 6B 67 1B 45",
+    "78 78"
+  ]
+}

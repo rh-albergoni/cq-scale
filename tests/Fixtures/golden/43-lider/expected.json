@@ -1,0 +1,30 @@
+{
+  "ModeloStr": "Lider",
+  "Respostas": [
+    {
+      "Hex": "01 30 31 2E 32 35 30 20 45 02",
+      "Peso": 1.25,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "01 30 30 30 30 30 2E 20 45 02",
+      "Peso": 0.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "01 30 31 2E 32 35 30 20 49 02",
+      "Peso": -1.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "01 30 31 2E 30 30 30 20 49 02 01 30 31 2E 32 35 30 20 45 02",
+      "Peso": 1.25,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "30 31 32",
+      "Peso": 0.0,
+      "UltimoPesoLido": 0.0
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "ModeloStr": "Lenke LK2500",
+  "Respostas": [
+    {
+      "Hex": "02 30 30 30 31 32 35 30 58 58 0D",
+      "Peso": 1.25,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 30 30 30 30 30 30 30 58 58 0D",
+      "Peso": 0.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 30 30 30 31 32 35 30 4D 50 0D",
+      "Peso": -1.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 30 30 30 31 32 35 30 4D 4E 0D",
+      "Peso": -2.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 30 30 30 31 2E 32 35 58 58 0D",
+      "Peso": 0.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "",
+      "Peso": 0.0,
+      "UltimoPesoLido": 0.0
+    }
+  ]
+}

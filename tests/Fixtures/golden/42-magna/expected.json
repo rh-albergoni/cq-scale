@@ -1,0 +1,30 @@
+{
+  "ModeloStr": "Magna",
+  "Respostas": [
+    {
+      "Hex": "09 4C 20 31 2E 32 35 30 6B 67 0D",
+      "Peso": 1.25,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "09 4C 20 30 2E 30 30 30 6B 67 0D",
+      "Peso": 0.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "09 4C 20 4E 4E 4E 4E 6B 67 0D",
+      "Peso": -2.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "09 4C 20 49 49 6B 67 0D",
+      "Peso": 0.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "09 4C 20 31 2E 32 35 30 6B 67",
+      "Peso": 0.0,
+      "UltimoPesoLido": 0.0
+    }
+  ]
+}

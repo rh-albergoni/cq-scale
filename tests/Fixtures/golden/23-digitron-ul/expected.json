@@ -1,0 +1,35 @@
+{
+  "ModeloStr": "Digitron_UL",
+  "Respostas": [
+    {
+      "Hex": "45 31 32 33 34 2E 35",
+      "Peso": 1234.5,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "45 30 30 30 30 2E 30",
+      "Peso": 0.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "44 30 30 30 30 35",
+      "Peso": 0.05,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "45 49 49 49 49",
+      "Peso": -1.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "45 31 32 33 34 2E 35 0D",
+      "Peso": -9.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "40 46 30 30 31 32 35 30",
+      "Peso": -9.0,
+      "UltimoPesoLido": 0.0
+    }
+  ]
+}

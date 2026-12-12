@@ -1,0 +1,57 @@
+<article>
+<h1>Erros</h1>
+<p class="subtitle">Só configuração e porta lançam erro. Todo erro tem um <code>code</code> estável. Compare por ele.</p>
+
+<div class="code"><pre data-lang="ts">try {
+  await scale.read();
+} catch (error) {
+  const { code, message } = error as ScaleException;
+  if (code === 'PORT_BUSY') showMessage('Feche o outro programa que usa a balança.');
+  else if (code === 'CANCELLED') return;
+  else showMessage(message);
+}</pre></div>
+<div class="callout trap">
+  <span class="ico">⚠</span>
+  <div class="body">
+    <span class="t">Compare por <code>code</code>, não por <code>instanceof</code></span>
+    <p>As entradas <code>cq-scale</code> e <code>cq-scale/protocol</code> têm cada uma sua cópia das classes. Se o erro vier de uma e a classe for importada da outra, <code>instanceof</code> dá falso. O <code>code</code> funciona sempre.</p>
+  </div>
+</div>
+<p>Todo erro estende <code>ScaleException</code> e traz <code>code</code>, <code>params</code> (os valores da mensagem) e, quando houver, <code>cause</code>.</p>
+
+<h2 id="codes">Códigos</h2>
+<p>Gerada do código (<code>ScaleErrorCode</code> e <code>ScaleMessages.errors</code>).</p>
+<!-- gen:errors -->
+<div class="table-wrap">
+<table>
+<thead><tr><th><code>code</code></th><th>Mensagem (<code>:nome</code> é trocado pelo valor)</th></tr></thead>
+<tbody>
+<tr><td><code>INVALID_CONFIG</code></td><td>Configuração da balança inválida. :reason</td></tr>
+<tr><td><code>PORT_NOT_FOUND</code></td><td>A porta :port não foi encontrada. Confira o nome da porta e o cabo.</td></tr>
+<tr><td><code>PORT_BUSY</code></td><td>A porta :port está em uso por outro programa. Feche o outro programa e tente de novo.</td></tr>
+<tr><td><code>PORT_INVALID</code></td><td>A porta :port não é válida. Use, por exemplo, COM1, /dev/ttyUSB0 ou TCP:192.168.0.10:4001.</td></tr>
+<tr><td><code>PORT_CLOSED</code></td><td>A porta :port está fechada. Abra a porta e tente de novo.</td></tr>
+<tr><td><code>DEPENDENCY_MISSING</code></td><td>Falta o pacote :pkg para usar :feature. Instale com npm install :pkg.</td></tr>
+<tr><td><code>DEPENDENCY_LOAD_FAILED</code></td><td>O pacote :pkg está instalado, mas não carregou (:reason). Reinstale ou recompile para esta versão do Node ou do Electron.</td></tr>
+<tr><td><code>NOT_SUPPORTED</code></td><td>A balança :model não aceita :feature.</td></tr>
+<tr><td><code>CANCELLED</code></td><td>Leitura da balança cancelada.</td></tr>
+</tbody>
+</table>
+</div>
+<!-- /gen:errors -->
+
+<h2 id="classes">Classes</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Classe</th><th>Códigos</th><th>Quando</th></tr></thead>
+<tbody>
+<tr><td><code>ScaleConfigException</code></td><td><code>INVALID_CONFIG</code></td><td><code>make()</code>, opções de leitura, preço fora do limite</td></tr>
+<tr><td><code>ScalePortException</code></td><td><code>PORT_NOT_FOUND</code>, <code>PORT_BUSY</code>, <code>PORT_INVALID</code>, <code>PORT_CLOSED</code></td><td>Texto da porta (<code>make()</code>) ou ao abrir e escrever</td></tr>
+<tr><td><code>ScaleDependencyException</code></td><td><code>DEPENDENCY_MISSING</code>, <code>DEPENDENCY_LOAD_FAILED</code></td><td>Ao abrir a serial ou listar portas sem o <code>serialport</code></td></tr>
+<tr><td><code>ScaleNotSupportedException</code></td><td><code>NOT_SUPPORTED</code></td><td>Preço/kg, tara, zero ou display num modelo que não aceita</td></tr>
+<tr><td><code>ScaleCancelledException</code></td><td><code>CANCELLED</code></td><td><code>signal</code> abortado ou <code>close()</code> no meio</td></tr>
+</tbody>
+</table>
+</div>
+<p>Uma leitura que não achou peso nunca lança. Ela volta com <code>status</code> <code>no-response</code> ou <code>invalid</code>.</p>
+</article>

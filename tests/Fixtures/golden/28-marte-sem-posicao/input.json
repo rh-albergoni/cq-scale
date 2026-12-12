@@ -1,0 +1,8 @@
+{
+  "Descricao": "sem PosIni/PosFim nunca lê",
+  "Modelo": "balMarte",
+  "SolicitarPeso": true,
+  "Respostas": [
+    "02 30 31 32 35 30 03"
+  ]
+}

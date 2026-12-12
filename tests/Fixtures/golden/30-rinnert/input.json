@@ -1,0 +1,13 @@
+{
+  "Descricao": "'+' e 7 caracteres, sem OnlyNumber",
+  "Modelo": "balRinnert",
+  "SolicitarPeso": true,
+  "Respostas": [
+    "02 2B 30 30 31 2E 32 35 30 03",
+    "02 2B 30 31 2E 32 35 30 03",
+    "02 49 49 49 49 49 03",
+    "02 4E 4E 4E 4E 4E 03",
+    "02 53 53 53 53 53 03",
+    "02 2D 30 31 2E 32 35 30 03"
+  ]
+}

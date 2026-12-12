@@ -1,0 +1,41 @@
+<article>
+<h1>WeightReading</h1>
+<p class="subtitle">O que toda leitura devolve, campo a campo.</p>
+
+<h2 id="example">Exemplo</h2>
+<div class="code"><pre data-lang="out">{
+  status: 'ok',
+  kg: 1,
+  kgText: '1.000',
+  compatCode: 1,
+  raw: Uint8Array [ 02 30 31 30 30 30 03 ],
+  alive: true,
+  message: 'Peso lido.',
+  at: 1796937294290
+}</pre></div>
+
+<h2 id="fields">Campos</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Campo</th><th>Tipo</th><th>O que é</th></tr></thead>
+<tbody>
+<tr><td><code>status</code></td><td><code>WeightStatus</code></td><td>O resultado. Veja <a href="#status-messages">Status e mensagens</a>.</td></tr>
+<tr><td><code>kg</code></td><td><code>number | null</code></td><td>O peso em kg. Só no <code>ok</code> e no <code>negative</code> quando o quadro traz o número.</td></tr>
+<tr><td><code>kgText</code></td><td><code>string | null</code></td><td>O decimal com ponto, como veio da balança (<code>'1.250'</code>). Nunca arredondado.</td></tr>
+<tr><td><code>compatCode</code></td><td><code>number</code></td><td>O número que o perfil <code>compat</code> devolve. Só para diagnóstico.</td></tr>
+<tr><td><code>compatError</code></td><td><code>string</code>, opcional</td><td>Nome do erro que o intérprete antigo deixaria escapar. Vem com <code>invalid</code>.</td></tr>
+<tr><td><code>belowMin</code></td><td><code>boolean</code>, opcional</td><td>Peso abaixo de <code>minKg</code>.</td></tr>
+<tr><td><code>raw</code></td><td><code>Uint8Array</code></td><td>Os bytes do quadro interpretado.</td></tr>
+<tr><td><code>alive</code></td><td><code>boolean</code></td><td>Chegou pelo menos um byte.</td></tr>
+<tr><td><code>message</code></td><td><code>string</code></td><td>Texto em pt-BR para o operador.</td></tr>
+<tr><td><code>at</code></td><td><code>number</code></td><td><code>Date.now()</code> da leitura.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="kg-text">kg ou kgText?</h2>
+<p>Para mostrar e para calcular preço, prefira <code>kgText</code>. Ele é o texto exato do visor e não carrega erro de ponto flutuante. <code>kg</code> serve para comparar (<code>kg !== 0</code>, <code>kg &gt; limite</code>).</p>
+
+<h2 id="compat-code">Não use compatCode em regra</h2>
+<p><code>compatCode</code> mistura peso e código de estado num número só (por exemplo, -1 é instável). Ele existe para comparar com o sistema antigo. Regra de negócio usa <code>status</code> e <code>kg</code>.</p>
+</article>

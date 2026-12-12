@@ -1,0 +1,55 @@
+<article>
+<h1>Simulador</h1>
+<p class="subtitle">Uma balança em memória para testar o app e a tela sem hardware.</p>
+
+<h2 id="sim-port">A porta SIM:</h2>
+<p>Qualquer modelo vira simulado com a porta <code>SIM:&lt;modelo&gt;</code>. Ela responde ao pedido do modelo com o quadro que a balança mandaria:</p>
+<div class="code"><pre data-lang="ts">const scale = ScaleLib.make({ model: 'toledo', port: 'SIM:toledo' });
+
+scale.simulator?.setScenario({ kg: 1.25 });
+console.log((await scale.read()).kgText);
+
+scale.simulator?.setScenario({ state: 'unstable' });
+console.log((await scale.read()).status);</pre>
+<div class="code-out">
+  <div class="code-label">Resultado</div>
+  <pre data-lang="out">1.250
+unstable</pre>
+</div>
+</div>
+<p>Sem cenário, o simulador responde 1 kg estável. Modelo que não existe dá <code>PORT_INVALID</code>. <code>scale.simulator</code> é <code>null</code> quando a porta não é simulada.</p>
+
+<h2 id="scenarios">Cenários</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Cenário</th><th>O que a balança faz</th></tr></thead>
+<tbody>
+<tr><td><code>{ kg: 1.25 }</code></td><td>Peso estável. <code>kg</code> é sempre 0 ou mais.</td></tr>
+<tr><td><code>{ state: 'unstable' }</code></td><td>Também <code>'negative'</code>, <code>'overload'</code> e <code>'not-ready'</code>. Aceita <code>kg</code> quando o quadro leva peso junto.</td></tr>
+<tr><td><code>{ partial: true }</code></td><td>Manda só um pedaço do quadro.</td></tr>
+<tr><td><code>{ garbage: true }</code></td><td>Manda bytes que não são quadro (dá <code>invalid</code>).</td></tr>
+<tr><td><code>{ silent: true }</code></td><td>Não responde (dá <code>no-response</code>).</td></tr>
+</tbody>
+</table>
+</div>
+<p>O cenário vale a partir da próxima resposta. Um estado que o modelo não tem lança <code>NOT_SUPPORTED</code> no <code>setScenario</code>, não na leitura. Peso com mais casas do que o modelo mostra dá <code>INVALID_CONFIG</code> (o simulador não arredonda).</p>
+
+<h2 id="realistic">Mais parecido com a porta real</h2>
+<p>Pela opção <code>transport</code> você monta o <code>SimulatorTransport</code> com atraso e resposta em pedaços:</p>
+<div class="code"><pre data-lang="ts">import { ScaleLib, SimulatorTransport } from 'cq-scale';
+
+const transport = new SimulatorTransport('toledo', { scenario: { kg: 2 }, delayMs: 30, split: 3 });
+const scale = ScaleLib.make({ model: 'toledo', transport });</pre></div>
+<p><code>delayMs</code> espera antes de responder e <code>split</code> manda a resposta em N pedaços. Uma balança contínua simulada manda um quadro a cada 100 ms enquanto a porta está aberta. Preço por quilo num Self-Checkout simulado recebe ACK.</p>
+
+<h2 id="responder">Só os bytes</h2>
+<p><code>ScaleResponder</code> (também na entrada <code>cq-scale/protocol</code>) devolve os bytes da resposta sem sessão nem porta. Bom para teste unitário do seu parser de tela ou de log:</p>
+<div class="code"><pre data-lang="ts">import { ScaleResponder } from 'cq-scale/protocol';
+
+ScaleResponder.for('toledo').respond({ kg: 1.25 });</pre>
+<div class="code-out">
+  <div class="code-label">Resultado (hex)</div>
+  <pre data-lang="out">02 30 31 32 35 30 03</pre>
+</div>
+</div>
+</article>

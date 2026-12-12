@@ -1,0 +1,30 @@
+{
+  "ModeloStr": "Toledo 9091 8530 8540",
+  "Respostas": [
+    {
+      "Hex": "02 22 20 20 30 30 31 35 30 30 30 30 30 30 30 30 0D 00",
+      "Peso": 1500.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 22 20 20 21 30 30 31 35 30 30 30 30 30 30 30 0D 00",
+      "Peso": 0.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 22 20 20 20 30 30 31 35 30 30 30 30 30 30 30 30 0D 00",
+      "Peso": 150.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "30 30 31",
+      "Peso": -9.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "",
+      "Peso": -9.0,
+      "UltimoPesoLido": 0.0
+    }
+  ]
+}

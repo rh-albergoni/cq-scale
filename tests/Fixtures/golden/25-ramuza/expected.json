@@ -1,0 +1,50 @@
+{
+  "ModeloStr": "Ramuza",
+  "Respostas": [
+    {
+      "Hex": "02 30 31 32 35 30 03",
+      "Peso": 1.25,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 2B 30 30 31 2C 32 35 30 03",
+      "Peso": 1.25,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 2B 49 49 49 2C 49 49 49 03",
+      "Peso": -1.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 2D 49 49 49 2C 49 49 49 03",
+      "Peso": -2.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 43 43 43 43 43 03",
+      "Peso": -11.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 45 45 45 45 45 03",
+      "Peso": -12.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 2D 30 30 31 2C 32 35 30 03",
+      "Peso": 1.25,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 20 31 2E 32 35 30 6B 67 0D",
+      "Peso": 1.25,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "",
+      "Peso": 0.0,
+      "UltimoPesoLido": 0.0
+    }
+  ]
+}

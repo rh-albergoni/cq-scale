@@ -1,0 +1,26 @@
+<article>
+<h1>Perfis</h1>
+<p class="subtitle"><code>recommended</code> é o padrão do PDV. <code>compat</code> lê exatamente como o sistema antigo.</p>
+
+<h2 id="two-profiles">Os dois perfis</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Perfil</th><th>Quando usar</th></tr></thead>
+<tbody>
+<tr><td><code>recommended</code> (padrão)</td><td>Sempre, num PDV novo. Liga as correções que evitam peso errado: quadro pela metade, sinal perdido, estado lido como peso.</td></tr>
+<tr><td><code>compat</code></td><td>Para comparar com o sistema antigo, lado a lado, na migração. Dá o mesmo número para a mesma resposta, inclusive nos casos em que o antigo errava.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="code"><pre data-lang="ts">ScaleLib.make({ model: 'toledo', port: 'COM3', profile: 'compat' });</pre></div>
+<p>O mesmo perfil vale para <code>createProtocol()</code> e <code>probeModels()</code>, que também usam <code>recommended</code> quando nada é dito.</p>
+
+<h2 id="why-compat">Por que existe o compat</h2>
+<p>Na troca de sistema, a primeira pergunta é "a balança lê igual?". Com <code>compat</code> a resposta é sim, provada por 55 casos de teste com respostas de balança. Isso separa os dois assuntos: primeiro trocar o sistema sem mudar o peso, depois ligar as correções sabendo o que cada uma muda.</p>
+
+<h2 id="override">Ligar ou desligar uma correção</h2>
+<p>A opção <code>fixes</code> muda uma correção por cima do perfil. Serve para isolar um problema numa balança específica:</p>
+<div class="code"><pre data-lang="ts">ScaleLib.make({ model: 'toledo', port: 'COM3', fixes: { 'FIX-05': false } });
+ScaleLib.make({ model: 'marte', port: 'COM3', fixes: { 'FIX-10': true } });</pre></div>
+<p>Id que não existe dá <code>INVALID_CONFIG</code>. <code>undefined</code> deixa como o perfil manda. A lista completa está em <a href="#fixes">Correções</a>.</p>
+</article>

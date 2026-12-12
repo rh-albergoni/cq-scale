@@ -1,0 +1,13 @@
+{
+  "Descricao": "até 'E' ou 'O', dígitos com bit 7, sem troca de separador",
+  "Modelo": "balSaturno",
+  "SolicitarPeso": true,
+  "Respostas": [
+    "30 30 31 2C 32 35 30 45 0D 0A",
+    "B0 B0 B1 2C B2 B5 B0 45",
+    "30 30 31 2E 32 35 30 45",
+    "30 30 31 2C 32 35 30 4F",
+    "2D 30 31 2C 32 35 45",
+    "49 49 49 49"
+  ]
+}

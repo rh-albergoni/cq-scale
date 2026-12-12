@@ -1,0 +1,9 @@
+{
+  "Descricao": "sem PosIni/PosFim tudo volta 0",
+  "Modelo": "balGenerica",
+  "SolicitarPeso": true,
+  "Respostas": [
+    "02 30 31 35 30 30 03",
+    "02 49 49 49 49 49 03"
+  ]
+}

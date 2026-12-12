@@ -1,0 +1,23 @@
+<article>
+<h1>Cancelar com AbortSignal</h1>
+<p class="subtitle">Leitura, leitura estável e preço por quilo aceitam um <code>signal</code>. Cancelado, a promessa falha com <code>CANCELLED</code>.</p>
+
+<h2 id="signal">Com AbortController</h2>
+<div class="code"><pre data-lang="ts">const controller = new AbortController();
+cancelButton.onclick = () =&gt; controller.abort();
+
+try {
+  const reading = await scale.readStable({ signal: controller.signal });
+  addItem(reading.kgText);
+} catch (error) {
+  if ((error as { code?: string }).code === 'CANCELLED') return; // o operador desistiu
+  throw error;
+}</pre></div>
+<p>A mensagem do erro é <code>Leitura da balança cancelada.</code> e o motivo do <code>abort()</code> fica em <code>cause</code>. Um <code>signal</code> já abortado cancela antes de mandar o pedido.</p>
+
+<h2 id="close">close() cancela tudo</h2>
+<p><code>close()</code> cancela com <code>CANCELLED</code> toda leitura, leitura estável e monitor que estiver rodando na sessão, espera uma abertura em andamento e só então fecha a porta. Ao sair da tela de venda, um <code>close()</code> basta.</p>
+
+<h2 id="watch">E o monitor?</h2>
+<p><code>watch()</code> não recebe <code>signal</code>. Ele devolve a função <code>stop()</code>. Veja <a href="#watch">Monitorar</a>.</p>
+</article>

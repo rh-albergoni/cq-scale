@@ -1,0 +1,13 @@
+{
+  "Descricao": "pedido {RW}, [peso] e [U peso]",
+  "Modelo": "balWeighTRUTest",
+  "SolicitarPeso": true,
+  "Respostas": [
+    "5B 31 30 32 2E 35 5D",
+    "5B 30 2E 30 5D",
+    "5B 55 31 30 32 2E 35 5D",
+    "5B 2D 35 2E 30 5D",
+    "",
+    "5B 31 30"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "ModeloStr": "UranoUDC",
+  "Respostas": [
+    {
+      "Hex": "1B 42 20 2A 20 50 45 53 4F 3A 20 35 2C 31 30 6B 67 1B 45",
+      "Peso": 5.1,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "1B 42 20 20 20 50 45 53 4F 3A 20 35 2C 31 30 6B 67 1B 45",
+      "Peso": -1.0,
+      "UltimoPesoLido": 0.0
+    }
+  ]
+}

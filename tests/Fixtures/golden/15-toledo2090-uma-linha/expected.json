@@ -1,0 +1,9 @@
+{
+  "ModeloStr": "Toledo 2090",
+  "Respostas": [
+    {
+      "Hex": "02 20 20 20 30 30 30 31 35 30 30",
+      "Erro": "EStringListError: List index out of bounds (1).  TStringList object range is 0..0"
+    }
+  ]
+}

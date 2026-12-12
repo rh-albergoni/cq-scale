@@ -1,0 +1,35 @@
+{
+  "ModeloStr": "Toledo 2180",
+  "Respostas": [
+    {
+      "Hex": "60 30 31 2E 35 30 30",
+      "Peso": 1.5,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "60 30 30 31 35 30 30",
+      "Peso": 1500.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "60 30 30 2E 30 30 30",
+      "Peso": 0.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "60 2D 31 2E 35 30 30",
+      "Peso": -1.5,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "30 31 2E 35 30 30",
+      "Peso": 0.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "60",
+      "Peso": 0.0,
+      "UltimoPesoLido": 0.0
+    }
+  ]
+}

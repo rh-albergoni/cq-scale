@@ -1,0 +1,41 @@
+<article>
+<h1>Entrada protocol</h1>
+<p class="subtitle"><code>cq-scale/protocol</code> interpreta bytes de balança em qualquer JavaScript, sem Node e sem porta.</p>
+
+<h2 id="when">Quando usar</h2>
+<p>Quando a porta é de outro (Web Serial no navegador, um SDK, um log) e você só quer o pedido e a interpretação. No PDV com Electron use <code>cq-scale</code>, que já tem tudo isto mais a sessão.</p>
+
+<h2 id="example">Exemplo</h2>
+<div class="code"><pre data-lang="ts">import { createProtocol, toReading } from 'cq-scale/protocol';
+
+const protocol = createProtocol('toledo');
+protocol.request();   // Uint8Array [ 05 ], o pedido a mandar
+
+const bytes = Uint8Array.of(0x02, 0x30, 0x31, 0x32, 0x35, 0x30, 0x03);
+const split = protocol.frame(bytes);
+if (split) {
+  const reading = toReading(protocol.interpret(split.frame), split.frame, true, Date.now(), { fixes: protocol.fixes });
+  console.log(reading.status, reading.kgText);
+}</pre>
+<div class="code-out">
+  <div class="code-label">Resultado</div>
+  <pre data-lang="out">ok 1.250</pre>
+</div>
+</div>
+<ul>
+<li><code>frame(buffer)</code> devolve <code>{ frame, rest }</code> quando há um quadro completo, ou <code>null</code> para esperar mais bytes. Guarde o <code>rest</code> para a próxima vez.</li>
+<li><code>interpret(frame)</code> nunca lança. Devolve o código e o texto do peso.</li>
+<li><code>toReading()</code> monta o <a href="#weight-reading"><code>WeightReading</code></a>. Passe <code>protocol.fixes</code> para ele ler o sinal do jeito do perfil. Aceita também <code>divisor</code> e <code>minKg</code>.</li>
+</ul>
+<div class="callout warn">
+  <span class="ico">!</span>
+  <div class="body">
+    <span class="t">Uma instância por balança</span>
+    <p>Alguns modelos (Toledo, Magellan) lembram as casas decimais do quadro anterior. Não use a mesma instância para duas balanças.</p>
+  </div>
+</div>
+
+<h2 id="exports">O que a entrada tem</h2>
+<p>Modelos e registro (<code>ScaleModel</code>, <code>ScaleModels</code>, <code>listModels</code>, <code>fromCompatName</code>, <code>fromOrdinal</code>), <code>createProtocol</code>, <code>toReading</code>, <code>ScaleProtocolBase</code>, <code>FrameReaders</code>, <code>ScaleResponder</code>, <code>probeModels</code>, <code>SCALE_FIXES</code>, <code>WeightStatus</code>, <code>ScaleMessages</code>, <code>formatMessage</code>, <code>ScaleErrorCode</code> e as classes de erro. Nada de porta, sessão ou <code>listPorts</code>.</p>
+<p>Lembre de comparar erros por <code>code</code> (veja <a href="#errors">Erros</a>).</p>
+</article>

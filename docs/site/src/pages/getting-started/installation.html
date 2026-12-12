@@ -1,0 +1,48 @@
+<article>
+<h1>Instalação</h1>
+<p class="subtitle">Direto do GitHub, por versão. O <code>serialport</code> você instala à parte.</p>
+
+<h2 id="install">Instalando</h2>
+<p>O pacote não está no npm. Instale do repositório, pedindo a faixa de versão:</p>
+<div class="code"><pre data-lang="sh">npm install github:rh-albergoni/cq-scale#semver:^1.0.0</pre></div>
+<div class="callout warn">
+  <span class="ico">!</span>
+  <div class="body">
+    <span class="t">Disponível a partir da v1.0.0</span>
+    <p>A faixa <code>^1.0.0</code> só funciona depois que a versão 1.0.0 for publicada no repositório. Hoje o pacote ainda está em 0.0.0.</p>
+  </div>
+</div>
+<p>No <code>package.json</code> do app fica assim:</p>
+<div class="code"><pre data-lang="json">"dependencies": {
+  "cq-scale": "github:rh-albergoni/cq-scale#semver:^1.0.0",
+  "serialport": "^13.0.0"
+}</pre></div>
+<p>O repositório é privado. Na sua máquina e no CI, o git precisa de credencial do GitHub. O jeito mais simples é o <code>gh</code>:</p>
+<div class="code"><pre data-lang="sh">gh auth login
+gh auth setup-git</pre></div>
+<p>Para pegar uma versão nova dentro da faixa, rode <code>npm update cq-scale</code> e comite o <code>package-lock.json</code>.</p>
+
+<h2 id="requirements">Requisitos</h2>
+<ul>
+<li>Node 20 ou mais novo, ou o processo principal do Electron.</li>
+<li>Funciona com <code>import</code> e com <code>require</code>. Os tipos do TypeScript já vêm junto.</li>
+</ul>
+
+<h2 id="serialport">O pacote serialport</h2>
+<p>O <code>cq-scale</code> não tem dependência de produção. A porta serial usa o <code>serialport</code> (versão 12 ou 13), que você instala no app:</p>
+<div class="code"><pre data-lang="sh">npm install serialport</pre></div>
+<p>Ele só é carregado na hora em que uma porta serial abre ou quando você chama <code>listPorts()</code>. Balança pela rede (<code>TCP:</code>) e o simulador (<code>SIM:</code>) não precisam dele. Se faltar, a abertura falha com <code>DEPENDENCY_MISSING</code> e a mensagem já diz o que instalar:</p>
+<div class="code"><pre data-lang="out">Falta o pacote serialport para usar a porta serial. Instale com npm install serialport.</pre></div>
+
+<h2 id="electron">No Electron</h2>
+<p>O <code>serialport</code> traz um binário nativo (<code>.node</code>, dentro de <code>@serialport/bindings-cpp</code>) que o sistema precisa abrir do disco. Ele não pode ficar dentro do <code>app.asar</code>. No electron-builder:</p>
+<div class="code"><pre data-lang="json">"build": {
+  "asarUnpack": ["**/node_modules/@serialport/**"]
+}</pre></div>
+<p>Deixe <code>cq-scale</code> e <code>serialport</code> fora do bundle do processo principal. O pacote carrega o <code>serialport</code> com <code>import()</code> só na hora do uso, e o bundler não segue esse caminho. Se o bundler for obrigatório, carregue você mesmo e passe em <code>deps</code>:</p>
+<div class="code"><pre data-lang="ts">import * as serialport from 'serialport';
+import { ScaleLib } from 'cq-scale';
+
+const scale = ScaleLib.make({ model: 'toledo', port: 'COM3', deps: { serialport } });</pre></div>
+<p>O que vem em <code>deps</code> ganha do <code>import()</code> do pacote. Problemas comuns estão em <a href="#dependency-missing">serialport no Electron</a>.</p>
+</article>

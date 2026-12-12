@@ -1,0 +1,30 @@
+{
+  "ModeloStr": "Libratek WT3000IR",
+  "Respostas": [
+    {
+      "Hex": "53 54 2C 47 53 2C 2B 20 20 20 30 2E 32 39 38 20 20 6B 67 0D 0A",
+      "Peso": 0.298,
+      "UltimoPesoLido": 0.298
+    },
+    {
+      "Hex": "53 54 2C 47 53 2C 2B 20 20 20 30 2E 30 30 30 20 20 6B 67 0D 0A",
+      "Peso": 0.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "55 53 2C 47 53 2C 2B 20 20 20 30 2E 32 39 38 20 20 6B 67",
+      "Peso": -1.0,
+      "UltimoPesoLido": -1.0
+    },
+    {
+      "Hex": "53 54 2C 47 53 2C 2D 20 20 20 30 2E 32 39 38 20 20 6B 67",
+      "Peso": 0.298,
+      "UltimoPesoLido": 0.298
+    },
+    {
+      "Hex": "7A 7A",
+      "Peso": -9.0,
+      "UltimoPesoLido": -9.0
+    }
+  ]
+}

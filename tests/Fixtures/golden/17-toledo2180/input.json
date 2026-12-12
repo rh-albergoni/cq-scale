@@ -1,0 +1,13 @@
+{
+  "Descricao": "linha com crase: peso depois do ` (sem dividir)",
+  "Modelo": "balToledo2180",
+  "SolicitarPeso": true,
+  "Respostas": [
+    "60 30 31 2E 35 30 30",
+    "60 30 30 31 35 30 30",
+    "60 30 30 2E 30 30 30",
+    "60 2D 31 2E 35 30 30",
+    "30 31 2E 35 30 30",
+    "60"
+  ]
+}

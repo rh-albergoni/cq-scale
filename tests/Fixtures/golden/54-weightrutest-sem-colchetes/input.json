@@ -1,0 +1,12 @@
+{
+  "Descricao": "o LeSerial tira [ ] antes de chamar o Interpretar (que força DecimalSeparator := ',')",
+  "Modelo": "balWeighTRUTest",
+  "SolicitarPeso": true,
+  "Respostas": [
+    "31 30 32 2E 35",
+    "30 2E 30",
+    "2D 35 2E 30",
+    "31 30",
+    "31 30 32 2E 35 0D 0A"
+  ]
+}

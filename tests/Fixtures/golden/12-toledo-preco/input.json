@@ -1,0 +1,7 @@
+{
+  "Descricao": "EnviarPrecoKg 12,99: STX 001299 ETX (sem ACK lido)",
+  "Modelo": "balToledo",
+  "EnviarPrecoKg": "12.99",
+  "SolicitarPeso": true,
+  "Respostas": []
+}

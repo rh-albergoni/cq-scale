@@ -1,0 +1,33 @@
+{
+  "ModeloStr": "Siciliano",
+  "Respostas": [
+    {
+      "Hex": "02 53 49 43 20 30 31 2E 32 35 30 6B 67 42 03 00 0A",
+      "Peso": 1.25,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 53 49 43 20 30 30 2E 30 30 30 6B 67 42 03 00 0A",
+      "Peso": 0.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 53 49 43 2D 30 31 2E 32 35 30 6B 67 42 03 00 0A",
+      "Peso": -2.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 53 49 43 20 30 30 31 32 35 30 6B 67 42 03 00 0A",
+      "Peso": 1250.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 42 52 20 30 35 2E 30 30 30 6B 67 54 52 20 30 31 2E 30 30 30 6B 67 03 00 0A",
+      "Erro": "EConvertError: '01.000' is not a valid floating point value"
+    },
+    {
+      "Hex": "61 62 63",
+      "Erro": "EConvertError: '' is not a valid floating point value"
+    }
+  ]
+}

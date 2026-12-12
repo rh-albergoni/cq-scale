@@ -1,0 +1,13 @@
+{
+  "Descricao": "ENQ + 'D05' e parser genérico (PosIni=2 PosFim=5)",
+  "Modelo": "balMarte",
+  "PosIni": 2,
+  "PosFim": 5,
+  "SolicitarPeso": true,
+  "Respostas": [
+    "02 30 31 32 35 30 03",
+    "02 49 49 49 49 49 03",
+    "02 4E 4E 4E 4E 4E 03",
+    "02 53 53 53 53 53 03"
+  ]
+}

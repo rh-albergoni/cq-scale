@@ -1,0 +1,12 @@
+{
+  "Descricao": "SOH peso SP E|I STX, último estável",
+  "Modelo": "balLider",
+  "SolicitarPeso": false,
+  "Respostas": [
+    "01 30 31 2E 32 35 30 20 45 02",
+    "01 30 30 30 30 30 2E 20 45 02",
+    "01 30 31 2E 32 35 30 20 49 02",
+    "01 30 31 2E 30 30 30 20 49 02 01 30 31 2E 32 35 30 20 45 02",
+    "30 31 32"
+  ]
+}

@@ -1,0 +1,22 @@
+<article>
+<h1>Preço/kg e Self-Checkout</h1>
+<p class="subtitle">Mostrar o preço no visor, tarar, zerar e ligar o display. Só nos modelos que aceitam.</p>
+
+<h2 id="which-models">Quais modelos</h2>
+<p>Hoje Toledo e Ramuza. A coluna Recursos de <a href="#models">Modelos</a> diz o que cada um aceita. No app, consulte <code>features</code> antes de mostrar o botão:</p>
+<div class="code"><pre data-lang="ts">const info = ScaleLib.models().find((m) =&gt; m.model === 'toledo');
+info?.features; // { pricePerKg: true, tare: true, zero: true, display: true }</pre></div>
+<p>Chamar num modelo que não aceita lança <code>NOT_SUPPORTED</code>:</p>
+<div class="code"><pre data-lang="out">A balança Filizola não aceita preço por quilo.</pre></div>
+
+<h2 id="price-per-kg">Preço por quilo</h2>
+<div class="code"><pre data-lang="ts">const accepted = await scale.sendPricePerKg(9.99);</pre></div>
+<p>Volta <code>true</code> só quando a balança responde exatamente com ACK no tempo. Qualquer outra resposta, ou nenhuma, dá <code>false</code>. Aceita <code>signal</code> como a leitura.</p>
+<p>O quadro tem 6 dígitos de centavos. No perfil <code>recommended</code>, preço acima de 9.999,99 dá <code>INVALID_CONFIG</code> antes de escrever na porta (correção FIX-04). Preço negativo ou que não é número dá <code>INVALID_CONFIG</code> em qualquer perfil.</p>
+
+<h2 id="tare-zero-display">Tara, zero e display</h2>
+<div class="code"><pre data-lang="ts">await scale.tare();     // liga ou desliga a tara
+await scale.zero();     // zera a balança
+await scale.display();  // liga ou desliga o display</pre></div>
+<p>Os três mandam o comando e não leem resposta. O mesmo comando de tara e de display liga e desliga, então o app precisa saber em que estado deixou. Eles entram na fila da porta como uma leitura.</p>
+</article>

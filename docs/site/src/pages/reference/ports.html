@@ -1,0 +1,24 @@
+<article>
+<h1>Portas aceitas</h1>
+<p class="subtitle">O texto de <code>port</code> decide o transporte.</p>
+
+<h2 id="formats">Formatos</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Formato</th><th>Exemplo</th><th>Transporte</th></tr></thead>
+<tbody>
+<tr><td><code>COMn</code></td><td><code>COM3</code>, <code>\\.\COM12</code></td><td>Serial no Windows (precisa do <code>serialport</code>)</td></tr>
+<tr><td><code>/dev/...</code></td><td><code>/dev/ttyUSB0</code>, <code>/dev/ttyS0</code></td><td>Serial no Linux e no Mac (precisa do <code>serialport</code>)</td></tr>
+<tr><td><code>TCP:host:porta</code></td><td><code>TCP:192.168.0.50:4001</code>, <code>TCP:[fe80::1]:4001</code></td><td>Balança em rede ou conversor serial para rede</td></tr>
+<tr><td><code>SIM:modelo</code></td><td><code>SIM:toledo</code></td><td>Simulador em memória. Veja <a href="#simulator">Simulador</a>.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Maiúscula ou minúscula tanto faz no prefixo e no <code>COM</code>. Na rede a porta é obrigatória, porque balança em rede não tem porta padrão. IPv6 vai entre colchetes. Qualquer outro texto dá <code>PORT_INVALID</code>.</p>
+
+<h2 id="same-port">Mesma porta, nomes diferentes</h2>
+<p><code>COM3</code> e <code>\\.\COM3</code> são a mesma porta para a fila. Duas sessões nelas nunca leem ao mesmo tempo. O nome normalizado aparece em <code>scale.status().port</code>.</p>
+
+<h2 id="other">Bluetooth e outros</h2>
+<p>Não existe prefixo para Bluetooth nesta versão. Para ele, ou para Web Serial, use a opção <code>transport</code> (veja <a href="#bridge/transport">Transporte próprio</a>).</p>
+</article>

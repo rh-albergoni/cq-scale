@@ -1,0 +1,21 @@
+<article>
+<h1>Descobrir o modelo</h1>
+<p class="subtitle"><code>probeModels()</code> diz quais modelos entendem uma resposta copiada da porta. Não manda nada para a balança.</p>
+
+<h2 id="usage">Usando</h2>
+<p>Pegue os bytes que a balança mandou (do <code>logger</code>, de um monitor serial ou do <code>raw</code> de uma leitura) e pergunte quem lê aquilo como <code>ok</code>:</p>
+<div class="code"><pre data-lang="ts">import { probeModels } from 'cq-scale';
+
+const raw = Uint8Array.of(0x02, 0x30, 0x31, 0x32, 0x35, 0x30, 0x03);
+probeModels(raw).slice(0, 4).map(({ model, reading }) =&gt; `${model} ${reading.kgText}`);</pre>
+<div class="code-out">
+  <div class="code-label">Resultado</div>
+  <pre data-lang="out">[ 'filizola 1.250', 'toledo 1.250', 'digitron 12.50', 'magellan 1.250' ]</pre>
+</div>
+</div>
+<p>A lista traz só os modelos que leram <code>ok</code>. Os que acharam um peso vêm primeiro. Os que leram 0 vêm depois, porque um modelo que lê 0 de quase qualquer coisa não ajuda a decidir.</p>
+<p>A opção <code>profile</code> usa o mesmo perfil da sessão (padrão <code>recommended</code>).</p>
+
+<h2 id="pick-one">Escolher entre os candidatos</h2>
+<p>Vários modelos usam o mesmo formato, então a lista quase sempre tem mais de um. No exemplo, a Digitron lê o mesmo quadro como 12,50 kg. Mostre os candidatos ao técnico com o peso que cada um leu e deixe ele escolher o que bate com o visor. A detecção automática de modelo não faz parte desta versão.</p>
+</article>

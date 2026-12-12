@@ -1,0 +1,12 @@
+{
+  "Descricao": "pedido 'P', TAB..'k' (formato inferido)",
+  "Modelo": "balMagna",
+  "SolicitarPeso": true,
+  "Respostas": [
+    "09 4C 20 31 2E 32 35 30 6B 67 0D",
+    "09 4C 20 30 2E 30 30 30 6B 67 0D",
+    "09 4C 20 4E 4E 4E 4E 6B 67 0D",
+    "09 4C 20 49 49 6B 67 0D",
+    "09 4C 20 31 2E 32 35 30 6B 67"
+  ]
+}

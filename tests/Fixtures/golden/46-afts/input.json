@@ -1,0 +1,13 @@
+{
+  "Descricao": "posições 2-8 invertidas",
+  "Modelo": "balAFTS",
+  "SolicitarPeso": true,
+  "Respostas": [
+    "02 30 35 32 2E 31 30 30 03",
+    "02 30 30 30 2E 30 30 30 03",
+    "02 49 49 49 49 49 49 49 03",
+    "02 4E 4E 4E 4E 4E 4E 4E 03",
+    "02 53 53 53 53 53 53 53 03",
+    "02 30 35"
+  ]
+}

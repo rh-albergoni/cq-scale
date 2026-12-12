@@ -1,0 +1,40 @@
+{
+  "ModeloStr": "Digitron",
+  "Respostas": [
+    {
+      "Hex": "02 30 31 32 35 30 03",
+      "Peso": 12.5,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 30 30 30 30 30 03",
+      "Peso": 0.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 49 49 49 49 49 03",
+      "Peso": -1.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 4E 4E 4E 4E 4E 03",
+      "Peso": -2.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 53 53 53 53 53 03",
+      "Peso": -10.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 3F 3F 03",
+      "Peso": -9.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "",
+      "Peso": -9.0,
+      "UltimoPesoLido": 0.0
+    }
+  ]
+}

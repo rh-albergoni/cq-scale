@@ -1,0 +1,142 @@
+name: Tests
+
+on:
+  push:
+    branches:
+      - master
+      - production
+  pull_request:
+    branches:
+      - master
+      - production
+
+permissions:
+  contents: write
+
+jobs:
+  vitest:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      # vitest e tsup pedem Node 22.18+ ou 24. O pacote em si roda a partir do 20
+      matrix:
+        node: ['22', '24']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      # com qualquer um destes o npm roda um install completo no clone a cada instalação pelo git
+      - name: No install scripts in package.json
+        run: |
+          if grep -qE '"(prepare|prepack|postinstall|preinstall|install|build)"[[:space:]]*:' package.json; then
+            echo "::error::package.json tem script prepare/prepack/postinstall/preinstall/install/build"
+            exit 1
+          fi
+
+      - name: Build and dist up to date
+        run: |
+          npm run dist
+          if [ -n "$(git status --porcelain -- dist)" ]; then
+            git status --short -- dist
+            echo "::error::o dist/ comitado não bate com o src/. Rode npm run dist e comite."
+            exit 1
+          fi
+
+      # o tsup tira o prefixo node:, então qualquer import ou require no protocol já é vazamento
+      - name: Protocol entry has no imports
+        run: |
+          if grep -qE '\bimport\b|\brequire\(' dist/protocol.js dist/protocol.cjs; then
+            echo "::error::a entrada /protocol importa algo. Ela precisa rodar fora do Node."
+            exit 1
+          fi
+
+      - name: Run tests
+        run: npm test
+
+  docs:
+    name: Docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Tables and site up to date
+        run: |
+          npm run dist
+          python3 docs/site/build.py --check
+          python3 docs/site/build.py
+          if [ -n "$(git status --porcelain -- docs)" ]; then
+            git status --short -- docs
+            echo "::error::a doc mudou. Rode python3 docs/site/build.py e comite."
+            exit 1
+          fi
+
+  # Entrega em production com CI verde vira versão sozinha. A versão nunca é
+  # escrita à mão: nem no commit, nem no package.json. Sai da última tag.
+  release:
+    name: Release
+    needs: [vitest, docs]
+    if: github.ref == 'refs/heads/production'
+    runs-on: ubuntu-latest
+
+    # Serializa pushes seguidos. Dois jobs simultâneos calculariam a mesma tag.
+    concurrency:
+      group: release
+      cancel-in-progress: false
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - id: bump
+        name: Compute next tag
+        run: |
+          # commit que já tem versão (release-local.sh ou push repetido) não ganha outra
+          current=$(git tag --points-at "$GITHUB_SHA" -l 'v[0-9]*.[0-9]*.[0-9]*' | head -n1)
+          if [ -n "$current" ]; then
+            echo "O commit já é a $current. Nada a lançar."
+            echo "tag=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          last=$(git tag -l 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n1)
+          if [ -z "$last" ]; then
+            next="v1.0.0"
+          else
+            IFS=. read -r maj min pat <<< "${last#v}"
+            next="v$maj.$min.$((pat + 1))"
+          fi
+          echo "tag=$next" >> "$GITHUB_OUTPUT"
+
+      # Sempre patch. Para subir minor/major, criar a tag na mão uma
+      # vez (git tag v1.1.0 && git push origin v1.1.0). O cálculo segue dela.
+      - name: Create tag and release
+        if: steps.bump.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ steps.bump.outputs.tag }}" \
+            --target "$GITHUB_SHA" \
+            --title "${{ steps.bump.outputs.tag }}" \
+            --generate-notes

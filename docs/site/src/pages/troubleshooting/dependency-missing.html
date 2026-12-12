@@ -1,0 +1,26 @@
+<article>
+<h1>serialport no Electron</h1>
+<p class="subtitle"><code>DEPENDENCY_MISSING</code> ou <code>DEPENDENCY_LOAD_FAILED</code> ao abrir a serial ou listar portas.</p>
+
+<h2 id="missing">DEPENDENCY_MISSING</h2>
+<p>O pacote não achou o <code>serialport</code>. Causas comuns:</p>
+<ul>
+<li>ele não está em <code>dependencies</code> do app (só em <code>devDependencies</code>, ou só no <code>cq-scale</code>),</li>
+<li>o bundler do processo principal empacotou o <code>cq-scale</code> e o <code>import()</code> do <code>serialport</code> não acha o pacote no lugar esperado,</li>
+<li>o electron-builder deixou o pacote fora do instalador (<code>files</code> filtrando <code>node_modules</code>).</li>
+</ul>
+<p>O jeito mais garantido é carregar você mesmo e passar em <code>deps</code>. Assim o caminho é resolvido pelo seu bundler:</p>
+<div class="code"><pre data-lang="ts">import * as serialport from 'serialport';
+
+ScaleLib.make({ model: 'toledo', port: 'COM3', deps: { serialport } });
+await ScaleLib.listPorts({ deps: { serialport } });</pre></div>
+
+<h2 id="load-failed">DEPENDENCY_LOAD_FAILED</h2>
+<p>O <code>serialport</code> existe, mas o binário nativo não carregou. A mensagem traz o motivo entre parênteses. Causas comuns:</p>
+<ul>
+<li>o <code>.node</code> está dentro do <code>app.asar</code>. Use <code>"asarUnpack": ["**/node_modules/@serialport/**"]</code>.</li>
+<li>o binário foi feito para outra versão do Node ou do Electron. Reinstale ou recompile para a versão do Electron (por exemplo, com <code>@electron/rebuild</code>).</li>
+<li>o instalador foi gerado em outro sistema sem o binário do Windows. Confira se o binário <code>win32-x64</code> foi junto.</li>
+</ul>
+<p>Veja também <a href="#installation/electron">Instalação no Electron</a>.</p>
+</article>

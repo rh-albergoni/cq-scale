@@ -1,0 +1,24 @@
+<article>
+<h1>Monitorar</h1>
+<p class="subtitle"><code>watch()</code> chama uma função a cada leitura até você parar. Bom para mostrar o peso ao vivo na tela.</p>
+
+<h2 id="usage">Usando</h2>
+<div class="code"><pre data-lang="ts">const stop = scale.watch((reading) =&gt; {
+  showWeight(reading.status === 'ok' ? reading.kgText : reading.message);
+}, { intervalMs: 300 });
+
+// ao sair da tela
+stop();</pre></div>
+<ul>
+<li>Balança sob demanda: a sessão pede o peso, espera a resposta e pede de novo depois de <code>intervalMs</code> (padrão 300 ms).</li>
+<li>Balança contínua: a sessão só escuta e entrega um quadro atrás do outro. O <code>intervalMs</code> não vale para ela.</li>
+<li><code>stop()</code> para o monitor e cancela a leitura em andamento. <code>close()</code> também para todos os monitores da sessão.</li>
+</ul>
+
+<h2 id="errors">Erros não param o monitor</h2>
+<p>Se a porta cair (cabo puxado), o erro vai para o <code>logger</code> como <code>watch.error</code> e o monitor tenta de novo no próximo intervalo. Quando o cabo volta, as leituras voltam sozinhas. Se a sua função lançar erro, ele também vai para o log e o monitor segue.</p>
+<p>Para saber que a balança sumiu, olhe o <code>status</code> da leitura (<code>no-response</code>) ou o <code>alive</code> de <code>scale.status()</code>.</p>
+
+<h2 id="queue">Monitor e leitura juntos</h2>
+<p>Cada leitura do monitor espera a sua vez na fila da porta. Um <code>readStable()</code> chamado com o monitor ligado funciona, os pedidos se revezam. Se o monitor é só para a tela, pare ele antes de um <code>readStable()</code> longo para não dividir a porta à toa.</p>
+</article>

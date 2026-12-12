@@ -1,0 +1,15 @@
+{
+  "Descricao": "Protocolo B: STX PPPPP ETX e estados",
+  "Modelo": "balToledo",
+  "SolicitarPeso": true,
+  "Respostas": [
+    "02 30 31 35 30 30 03",
+    "02 30 30 30 30 30 03",
+    "02 49 49 49 49 49 03",
+    "02 4E 4E 4E 4E 4E 03",
+    "02 53 53 53 53 53 03",
+    "02 43 43 43 43 43 03",
+    "02 45 45 45 45 45 03",
+    "02 41 42 43 44 45 03"
+  ]
+}

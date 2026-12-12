@@ -1,0 +1,27 @@
+<article>
+<h1>Tempos</h1>
+<p class="subtitle">Todos os tempos, onde mudar e o padrão.</p>
+
+<h2 id="table">Tabela</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Tempo</th><th>Onde</th><th>Padrão</th><th>O que é</th></tr></thead>
+<tbody>
+<tr><td><code>readMs</code></td><td><code>timeouts</code> no <code>make()</code></td><td>1000 ms</td><td>Uma leitura, do pedido até o quadro completo. Acabou sem nada, <code>no-response</code>. Também limita a escrita na porta.</td></tr>
+<tr><td><code>connectMs</code></td><td><code>timeouts</code> no <code>make()</code></td><td>3000 ms</td><td>Conectar uma balança em rede (<code>TCP:</code>).</td></tr>
+<tr><td><code>timeoutMs</code></td><td><code>readStable()</code></td><td>8000 ms</td><td>Tempo total da leitura estável.</td></tr>
+<tr><td><code>intervalMs</code></td><td><code>watch()</code></td><td>300 ms</td><td>Pausa entre pedidos do monitor (balança sob demanda).</td></tr>
+</tbody>
+</table>
+</div>
+<p>Todos em milissegundos, inteiros e maiores que zero. Outro valor dá <code>INVALID_CONFIG</code>.</p>
+
+<h2 id="fixed">Tempos fixos de alguns modelos</h2>
+<ul>
+<li>Urano POP: a sessão espera 600 ms depois do pedido antes de contar o <code>readMs</code>. A balança demora para começar a responder.</li>
+<li>Modelos sem fim de quadro conhecido (Nenhuma, Genérica, Marte, Urano, Urano UDC, Urano POP, Digitron UL): a leitura fecha 100 ms depois do último byte, ou quando o <code>readMs</code> acaba.</li>
+</ul>
+
+<h2 id="slow-scale">Balança lenta</h2>
+<p>Se uma balança responde, mas a leitura dá <code>no-response</code> ou <code>invalid</code> de vez em quando, aumente o <code>readMs</code> (por exemplo, 2000). Não diminua abaixo do padrão sem testar na balança: uma resposta cortada pelo tempo vira <code>invalid</code>.</p>
+</article>

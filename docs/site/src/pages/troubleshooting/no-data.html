@@ -1,0 +1,29 @@
+<article>
+<h1>Nada chega</h1>
+<p class="subtitle"><code>no-response</code>: a porta abriu, mas a balança não mandou nenhum byte no tempo.</p>
+
+<h2 id="checklist">Confira nesta ordem</h2>
+<ol>
+<li><strong>Balança ligada e porta certa.</strong> Confira no <code>listPorts()</code> se a porta é a do adaptador da balança.</li>
+<li><strong>Cabo.</strong> Cabo serial de balança costuma ser específico do fabricante. Um cabo comum pode ter os fios de envio e recepção trocados. Adaptador USB precisa do driver instalado.</li>
+<li><strong>Velocidade.</strong> Com a velocidade errada muitas balanças nem respondem, porque não entendem o pedido. Confira a velocidade no menu da balança e compare com <a href="#models">Modelos</a>.</li>
+<li><strong>Modelo e modo.</strong> Veja abaixo.</li>
+</ol>
+
+<h2 id="continuous-vs-on-demand">Contínua ou sob demanda</h2>
+<p>Muitas balanças têm as duas opções no menu. O modelo escolhido precisa bater com o modo:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Balança configurada</th><th>Modelo no app</th><th>O que acontece</th></tr></thead>
+<tbody>
+<tr><td>Sob demanda</td><td>Contínua</td><td>Ninguém manda o pedido. Nada chega, <code>no-response</code>.</td></tr>
+<tr><td>Contínua</td><td>Sob demanda</td><td>Bytes chegam, mas o quadro pode vir cortado. Tende a dar <code>invalid</code> de vez em quando.</td></tr>
+</tbody>
+</table>
+</div>
+<p>A coluna "Como lê" de <a href="#models">Modelos</a> diz o que cada modelo espera.</p>
+
+<h2 id="logger">Veja os bytes</h2>
+<p>Ligue o <code>logger</code> e olhe o <code>hex</code>. <code>read.start</code> mostra o pedido mandado. Se o <code>read.done</code> vem com <code>no-response</code>, nenhum byte voltou. Se vem algo, o problema é outro (veja <a href="#garbage">Chega lixo</a>).</p>
+<p>Uma balança que responde devagar pode precisar de mais <code>readMs</code> (veja <a href="#timeouts">Tempos</a>).</p>
+</article>

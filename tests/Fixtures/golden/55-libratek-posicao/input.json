@@ -1,0 +1,13 @@
+{
+  "Descricao": "PosIni=7 PosFim=9 que o construtor fixa e o SetModelo apaga (BUG-08)",
+  "Modelo": "balLibratek",
+  "PosIni": 7,
+  "PosFim": 9,
+  "SolicitarPeso": false,
+  "Respostas": [
+    "53 54 2C 47 53 2C 2B 30 30 30 30 2E 32 39 38 6B 67 0D 0A",
+    "53 54 2C 47 53 2C 2B 20 20 20 30 2E 32 39 38 20 20 6B 67 0D 0A",
+    "55 53 2C 47 53 2C 49 49 49 49 49 49 49 49 49",
+    "53 54 2C 47 53 2C 4E 4E 4E 4E 4E 4E 4E 4E 4E"
+  ]
+}

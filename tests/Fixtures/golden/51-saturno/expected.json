@@ -1,0 +1,35 @@
+{
+  "ModeloStr": "Saturno",
+  "Respostas": [
+    {
+      "Hex": "30 30 31 2C 32 35 30 45 0D 0A",
+      "Peso": 1.25,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "B0 B0 B1 2C B2 B5 B0 45",
+      "Peso": 1.25,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "30 30 31 2E 32 35 30 45",
+      "Peso": 0.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "30 30 31 2C 32 35 30 4F",
+      "Peso": 1.25,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "2D 30 31 2C 32 35 45",
+      "Peso": -1.25,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "49 49 49 49",
+      "Peso": -1.0,
+      "UltimoPesoLido": 0.0
+    }
+  ]
+}

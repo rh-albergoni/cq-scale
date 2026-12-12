@@ -1,0 +1,11 @@
+{
+  "Descricao": "16 bytes depois do 1º LF",
+  "Modelo": "balWeightechWT3000_ABS",
+  "SolicitarPeso": true,
+  "Respostas": [
+    "53 54 2C 4E 54 2C 2B 20 20 30 2E 38 37 36 6B 67 0D 0A 53 54 2C 4E 54 2C 2B 20 20 30 2E 38 37 36 6B 67 0D 0A",
+    "53 54 2C 4E 54 2C 2B 20 20 30 2E 38 37 36 6B 67 0D 0A",
+    "55 53 2C 4E 54 2C 2B 20 20 30 2E 38 37 36 6B 67 0D 0A 55 53 2C 4E 54 2C 2B 20 20 30 2E 38 37 36 6B 67 0D 0A",
+    "53 54 2C 4E 54 2C 2D 20 20 30 2E 38 37 36 6B 67 0D 0A 53 54 2C 4E 54 2C 2D 20 20 30 2E 38 37 36 6B 67 0D 0A"
+  ]
+}

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; script-src 'self'">
+<title>cq-scale Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-name">cq-scale</span>
+    <span class="brand-sub">Demo</span>
+  </div>
+  <div class="conn">
+    <span id="pill" class="pill off">Inativa</span>
+    <span id="connLabel" class="conn-label"></span>
+  </div>
+  <button id="btnActivate" class="btn" title="Abre a porta e deixa aberta. Sem isso a porta abre sozinha na primeira leitura">Ativar</button>
+</header>
+
+<main class="layout">
+  <aside class="sidebar" aria-label="Configuração">
+    <section class="group">
+      <h2>Conexão</h2>
+      <div class="segmented" role="radiogroup" aria-label="Tipo de conexão">
+        <button type="button" data-mode="device" class="seg active" role="radio" aria-checked="true">Balança</button>
+        <button type="button" data-mode="simulator" class="seg" role="radio" aria-checked="false">Simulador</button>
+      </div>
+      <div id="deviceFields">
+        <label class="field">
+          <span>Porta</span>
+          <div class="with-button">
+            <input id="port" list="portList" placeholder="COM3 ou TCP:192.168.0.50:4001" autocomplete="off" spellcheck="false">
+            <button id="btnRefreshPorts" class="btn icon" type="button" title="Procurar as portas de novo" aria-label="Atualizar lista de portas">&#x21bb;</button>
+          </div>
+          <datalist id="portList"></datalist>
+          <small id="portHint" class="hint"></small>
+        </label>
+        <fieldset id="serialFields" class="plain">
+          <div class="row">
+            <label class="field compact"><span>Velocidade</span>
+              <select id="baudRate">
+                <option>1200</option><option>2400</option><option>4800</option><option>9600</option>
+                <option>19200</option><option>38400</option><option>57600</option><option>115200</option>
+              </select>
+            </label>
+            <label class="field compact"><span>Bits</span>
+              <select id="dataBits"><option>7</option><option>8</option></select>
+            </label>
+          </div>
+          <div class="row">
+            <label class="field compact"><span>Paridade</span>
+              <select id="parity">
+                <option value="none">Nenhuma</option><option value="even">Par</option><option value="odd">Ímpar</option>
+                <option value="mark">Marca</option><option value="space">Espaço</option>
+              </select>
+            </label>
+            <label class="field compact"><span>Stop</span>
+              <select id="stopBits"><option>1</option><option>2</option></select>
+            </label>
+          </div>
+          <label class="field compact"><span>Fluxo</span>
+            <select id="handshake">
+              <option value="none">Nenhum</option><option value="xon-xoff">XON/XOFF</option>
+              <option value="rts-cts">RTS/CTS</option><option value="dtr-dsr">DTR/DSR</option>
+            </select>
+          </label>
+        </fieldset>
+      </div>
+      <p id="simulatorNote" class="hint" hidden>Uma balança de mentira responde como o modelo escolhido. Nada vai para a porta.</p>
+    </section>
+
+    <section class="group">
+      <h2>Balança</h2>
+      <label class="field"><span>Modelo</span><select id="model"></select></label>
+      <small id="modelInfo" class="hint mono"></small>
+      <div id="positionFields" hidden>
+        <div class="row">
+          <label class="field compact"><span>Início do peso</span><input id="posStart" type="number" min="1" step="1"></label>
+          <label class="field compact"><span>Tamanho</span><input id="posLength" type="number" min="1" step="1"></label>
+        </div>
+        <small id="positionHint" class="hint">Onde o peso fica no texto que a balança manda. O primeiro caractere é o 1.</small>
+      </div>
+      <div class="field radios" role="radiogroup" aria-label="Perfil">
+        <span>Perfil</span>
+        <label class="check"><input type="radio" name="profile" value="recommended" checked> Recomendado <small class="muted">(o que o PDV usa)</small></label>
+        <label class="check"><input type="radio" name="profile" value="compat"> Compatível <small class="muted">(igual ao sistema antigo)</small></label>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2>Tempos</h2>
+      <div class="row three">
+        <label class="field compact"><span>Leitura (ms)</span><input id="readMs" type="number" min="100" step="100"></label>
+        <label class="field compact"><span>Total (ms)</span><input id="totalMs" type="number" min="500" step="500"></label>
+        <label class="field compact"><span>Amostras</span><input id="samples" type="number" min="1" max="10"></label>
+      </div>
+      <small class="hint">Total e amostras valem para o "Ler estável". Amostras é quantas leituras iguais seguidas contam como peso parado.</small>
+      <button id="btnDefaults" class="btn small" type="button" title="Volta a serial, os tempos e a posição do peso para o padrão do modelo">Voltar ao padrão</button>
+    </section>
+
+    <section id="simulatorGroup" class="group" hidden>
+      <h2>Simulador</h2>
+      <div class="row">
+        <label class="field compact"><span>Peso (kg)</span><input id="simKg" inputmode="decimal" autocomplete="off"></label>
+        <label class="field compact"><span>Estado</span>
+          <select id="simState">
+            <option value="stable">Estável</option><option value="unstable">Instável</option><option value="negative">Negativo</option>
+            <option value="overload">Sobrecarga</option><option value="not-ready">Não pronta</option>
+          </select>
+        </label>
+      </div>
+      <label class="field compact"><span>Como responde</span>
+        <select id="simAnswer">
+          <option value="normal">Normal</option><option value="partial">Quadro pela metade</option>
+          <option value="silent">Sem resposta</option><option value="garbage">Lixo</option>
+        </select>
+      </label>
+      <label class="check"><input id="simSplit" type="checkbox"> Entregar em pedaços</label>
+      <div class="field compact">
+        <span>Vai responder</span>
+        <code id="simPreview" class="preview"></code>
+      </div>
+    </section>
+  </aside>
+
+  <section class="center" aria-label="Leitura">
+    <div class="card weight-card">
+      <output id="weight" class="weight" aria-live="polite">–</output>
+      <div id="badge" class="badge idle"><span class="dot"></span><span id="badgeText">Sem leitura</span></div>
+      <p id="message" class="message">Escolha o modelo e a porta. Depois aperte Enter para ler o peso.</p>
+      <p id="readMeta" class="meta"></p>
+    </div>
+    <div class="read-actions">
+      <button id="btnRead" class="btn primary big" type="button">Ler peso<kbd>Enter</kbd></button>
+      <button id="btnStable" class="btn big" type="button" title="Lê até o peso parar ou o tempo total acabar">Ler estável</button>
+      <button id="btnWatch" class="btn big" type="button" title="Lê sem parar até você mandar parar">Monitorar</button>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Ações da balança</h2>
+      <div class="scale-actions">
+        <label class="price">
+          <span>Preço/kg</span>
+          <input id="price" inputmode="decimal" placeholder="9,99" autocomplete="off">
+        </label>
+        <button id="btnPrice" class="btn" type="button">Enviar preço</button>
+        <span class="spacer"></span>
+        <button id="btnTare" class="btn" type="button">Tara</button>
+        <button id="btnZero" class="btn" type="button">Zerar</button>
+        <button id="btnDisplay" class="btn" type="button">Display</button>
+      </div>
+      <small id="actionsHint" class="hint"></small>
+    </div>
+  </section>
+
+  <section class="side-right" aria-label="Resposta e histórico">
+    <div class="card">
+      <h2 class="card-title">Resposta crua</h2>
+      <code id="rawHex" class="raw">Nada lido ainda.</code>
+      <code id="rawAscii" class="raw ascii"></code>
+      <div class="tools">
+        <button id="btnProbe" class="btn small" type="button" title="Lê esta resposta com os 40 modelos e mostra os que entendem. Nada vai para a balança">Testar modelos parecidos</button>
+        <button id="btnCompare" class="btn small" type="button" title="Lê esta resposta com os dois perfis lado a lado">Comparar perfis</button>
+      </div>
+      <div id="toolResult" class="tool-result" hidden></div>
+    </div>
+
+    <div class="card grow">
+      <div class="card-head">
+        <h2 class="card-title">Histórico</h2>
+        <button id="btnCopy" class="btn ghost small" type="button">Copiar</button>
+      </div>
+      <ol id="history" class="history"><li class="empty">As leituras aparecem aqui.</li></ol>
+    </div>
+
+    <div class="card grow">
+      <div class="card-head">
+        <h2 class="card-title">Log de bytes</h2>
+        <button id="btnClearLog" class="btn ghost small" type="button">Limpar</button>
+      </div>
+      <pre id="bytesLog" class="bytes-log"></pre>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

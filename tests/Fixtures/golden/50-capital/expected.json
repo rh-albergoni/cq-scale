@@ -1,0 +1,30 @@
+{
+  "ModeloStr": "Capital",
+  "Respostas": [
+    {
+      "Hex": "45 20 20 31 2E 32 35 30 58 0D",
+      "Peso": 1.25,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "45 30 30 30 2E 30 30 30 58 0D",
+      "Peso": 0.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "49 20 31 2E 32 35 30 58 0D",
+      "Peso": 0.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "45 2D 31 2E 32 35 30 58 0D",
+      "Peso": -1.25,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "45",
+      "Peso": 0.0,
+      "UltimoPesoLido": 0.0
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "Descricao": "dois quadros grudados: vale o último STX",
+  "Modelo": "balToledo",
+  "SolicitarPeso": true,
+  "Respostas": [
+    "02 30 31 30 30 30 03 02 30 31 35 30 30 03",
+    "02 49 49 49 49 49 03 02 30 32 30 30 30 03",
+    "30 30 03 02 30 33 30 30 30 03"
+  ]
+}

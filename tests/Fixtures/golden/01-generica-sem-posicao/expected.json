@@ -1,0 +1,15 @@
+{
+  "ModeloStr": "Generica",
+  "Respostas": [
+    {
+      "Hex": "02 30 31 35 30 30 03",
+      "Peso": 0.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 49 49 49 49 49 03",
+      "Peso": 0.0,
+      "UltimoPesoLido": 0.0
+    }
+  ]
+}

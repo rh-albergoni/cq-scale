@@ -1,0 +1,20 @@
+{
+  "ModeloStr": "Toledo",
+  "Respostas": [
+    {
+      "Hex": "02 30 31 30 30 30 03 02 30 31 35 30 30 03",
+      "Peso": 1.5,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "02 49 49 49 49 49 03 02 30 32 30 30 30 03",
+      "Peso": 2.0,
+      "UltimoPesoLido": 0.0
+    },
+    {
+      "Hex": "30 30 03 02 30 33 30 30 30 03",
+      "Peso": 3.0,
+      "UltimoPesoLido": 0.0
+    }
+  ]
+}

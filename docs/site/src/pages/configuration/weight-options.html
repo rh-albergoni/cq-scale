@@ -1,0 +1,22 @@
+<article>
+<h1>Divisor, posição e peso mínimo</h1>
+<p class="subtitle">Três ajustes do número lido. Nenhum deles arredonda.</p>
+
+<h2 id="divisor">divisor</h2>
+<p>Para balança que manda o peso inteiro, em gramas por exemplo. Aceita 1, 10, 100, 1000 ou 10000. A divisão é feita no texto, movendo a vírgula, então não aparece erro de ponto flutuante:</p>
+<div class="code"><pre data-lang="ts">ScaleLib.make({ model: 'toledo', port: 'SIM:toledo', divisor: 1000 });
+// a balança manda 1.000 e a leitura volta kgText '0.001000', kg 0.001</pre></div>
+<p>O <code>compatCode</code> nunca é dividido. Outro valor de <code>divisor</code> dá <code>INVALID_CONFIG</code>.</p>
+
+<h2 id="position">position</h2>
+<p>A Genérica, a Nenhuma (genérica), a Marte e a Libratek não têm formato fixo. Diga onde está o peso no quadro, com <code>start</code> a partir de 1 e <code>length</code> em caracteres:</p>
+<div class="code"><pre data-lang="ts">ScaleLib.make({ model: 'generic', port: 'COM3', position: { start: 2, length: 6 } });</pre></div>
+<p>Sem <code>position</code>, esses modelos leem 0. A Lenke LK2500 usa só o <code>start</code> para achar o campo. Os outros modelos ignoram a opção. <code>start</code> e <code>length</code> têm que ser inteiros, 0 ou mais.</p>
+
+<h2 id="min-kg">minKg</h2>
+<p>Marca <code>belowMin: true</code> na leitura <code>ok</code> com peso abaixo do valor. Não muda o <code>status</code> nem a mensagem:</p>
+<div class="code"><pre data-lang="ts">const scale = ScaleLib.make({ model: 'toledo', port: 'COM3', minKg: 0.5 });
+const reading = await scale.read();
+if (reading.belowMin) showMessage('Peso abaixo do mínimo para este produto.');</pre></div>
+<p>A regra de venda é do app. O pacote só marca, porque o mínimo muda por produto e por loja.</p>
+</article>

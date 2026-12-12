@@ -1,0 +1,24 @@
+<article>
+<h1>Listar portas</h1>
+<p class="subtitle"><code>ScaleLib.listPorts()</code> devolve as portas seriais que o sistema vê, para montar o seletor de porta.</p>
+
+<h2 id="usage">Usando</h2>
+<div class="code"><pre data-lang="ts">const ports = await ScaleLib.listPorts();
+// [{ path: 'COM3', manufacturer: 'wch.cn', vendorId: '1A86', productId: '7523', friendlyName: 'USB-SERIAL CH340 (COM3)' }]</pre></div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Campo</th><th>O que é</th></tr></thead>
+<tbody>
+<tr><td><code>path</code></td><td>O que vai em <code>port</code> (<code>COM3</code>, <code>/dev/ttyUSB0</code>).</td></tr>
+<tr><td><code>manufacturer</code>, <code>vendorId</code>, <code>productId</code></td><td>Ajudam a reconhecer o adaptador USB.</td></tr>
+<tr><td><code>friendlyName</code></td><td>Nome do Windows, o mais fácil de o operador reconhecer.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Campo que o sistema não informa vem <code>undefined</code>. Os valores do exemplo variam com o adaptador e o sistema.</p>
+
+<h2 id="never-opens">Não abre nenhuma porta</h2>
+<p>Listar não abre porta. Abrir só para "testar" tiraria a porta de outro programa que estivesse usando. Para testar a balança, faça uma leitura com o modelo escolhido.</p>
+<p>Portas de rede (<code>TCP:</code>) não aparecem na lista. Precisa do <code>serialport</code> instalado, ou passe em <code>deps</code>:</p>
+<div class="code"><pre data-lang="ts">await ScaleLib.listPorts({ deps: { serialport } });</pre></div>
+</article>

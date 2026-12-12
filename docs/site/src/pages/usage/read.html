@@ -1,0 +1,43 @@
+<article>
+<h1>Ler o peso</h1>
+<p class="subtitle"><code>read()</code> faz um pedido e devolve um quadro. Não repete, não espera estabilizar.</p>
+
+<h2 id="read">Uma leitura</h2>
+<div class="code"><pre data-lang="ts">const reading = await scale.read();
+console.log(reading.status, reading.kgText);</pre></div>
+<p>A cada chamada a sessão:</p>
+<ol>
+<li>abre a porta, se ainda não estiver aberta (e reabre uma vez se ela caiu),</li>
+<li>descarta o que estava esperando na porta, para não ler um peso velho (a Toledo 2090 não descarta),</li>
+<li>manda o pedido do modelo (balança contínua não recebe pedido, a sessão só escuta),</li>
+<li>espera o quadro completo ou o tempo de leitura acabar (<code>timeouts.readMs</code>, padrão 1000 ms),</li>
+<li>interpreta e devolve o <a href="#weight-reading"><code>WeightReading</code></a>.</li>
+</ol>
+
+<h2 id="never-throws">Leitura ruim não é erro</h2>
+<p>Balança desligada, cabo solto ou resposta estranha voltam como <code>status</code>, com a mensagem para o operador:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Situação</th><th><code>status</code></th></tr></thead>
+<tbody>
+<tr><td>Nenhum byte chegou no tempo</td><td><code>no-response</code></td></tr>
+<tr><td>Chegaram bytes, mas não são um quadro do modelo</td><td><code>invalid</code></td></tr>
+<tr><td>Peso mexendo</td><td><code>unstable</code></td></tr>
+<tr><td>Prato vazio</td><td><code>ok</code> com <code>kg: 0</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Exceção só sai quando o problema é de configuração ou de porta (<code>PORT_BUSY</code>, <code>PORT_NOT_FOUND</code>, <code>DEPENDENCY_MISSING</code>). Veja <a href="#errors">Erros</a>.</p>
+
+<h2 id="open-close">Abrir e fechar</h2>
+<p><code>open()</code> é opcional. Use quando quiser saber logo se a porta existe e está livre, antes da primeira leitura. Chamar de novo com a porta aberta não faz nada.</p>
+<div class="code"><pre data-lang="ts">await scale.open();   // abre agora, erro de porta sobe aqui
+// ... leituras ...
+await scale.close();  // fecha e cancela o que estiver rodando</pre></div>
+<p><code>status()</code> mostra o estado da sessão sem tocar na porta:</p>
+<div class="code"><pre data-lang="out">{ open: false, alive: true, lastReadingAt: 1796937296754, port: 'SIM:toledo', model: 'toledo' }</pre></div>
+<p><code>alive</code> diz se a última leitura recebeu pelo menos um byte. Serve para um indicador de "balança conectada" na tela.</p>
+
+<h2 id="queue">Uma leitura por vez em cada porta</h2>
+<p>Duas sessões na mesma porta, ou um <code>read()</code> e um <code>watch()</code> juntos, nunca leem ao mesmo tempo. Cada pedido espera a sua vez numa fila por porta. Assim a resposta de um não cai no outro.</p>
+</article>

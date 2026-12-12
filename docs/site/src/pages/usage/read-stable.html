@@ -1,0 +1,48 @@
+<article>
+<h1>Leitura estável</h1>
+<p class="subtitle"><code>readStable()</code> lê até o peso parar. É o que o PDV usa para lançar um item pesável.</p>
+
+<h2 id="usage">Usando</h2>
+<div class="code"><pre data-lang="ts">const reading = await scale.readStable({ samples: 2, timeoutMs: 8000 });
+if (reading.status === 'ok' &amp;&amp; reading.kg !== 0) addItem(reading.kgText);
+else showMessage(reading.message);</pre></div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Opção</th><th>Padrão</th><th>O que faz</th></tr></thead>
+<tbody>
+<tr><td><code>samples</code></td><td>2</td><td>Quantas leituras <code>ok</code> seguidas com o mesmo <code>kgText</code> contam como estável. <code>1</code> = a primeira <code>ok</code> com peso.</td></tr>
+<tr><td><code>timeoutMs</code></td><td>8000</td><td>Tempo total. Quando acaba, volta a última leitura.</td></tr>
+<tr><td><code>signal</code></td><td>nenhum</td><td><code>AbortSignal</code> para cancelar. Veja <a href="#cancel">Cancelar</a>.</td></tr>
+</tbody>
+</table>
+</div>
+<p><code>samples</code> e <code>timeoutMs</code> têm que ser inteiros maiores que zero. Outro valor dá <code>INVALID_CONFIG</code>.</p>
+
+<h2 id="when-it-stops">Quando para</h2>
+<p>A sessão lê de novo enquanto nenhuma regra abaixo mandar parar:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Leitura</th><th>O que acontece</th></tr></thead>
+<tbody>
+<tr><td><code>ok</code> com peso, igual à anterior</td><td>Conta mais uma. Chegou em <code>samples</code>, para e devolve.</td></tr>
+<tr><td><code>ok</code> com peso, diferente da anterior</td><td>Recomeça a contagem a partir desta.</td></tr>
+<tr><td><code>ok</code> com 0 kg</td><td>Zera a contagem e segue. Prato vazio, espera alguém pôr o produto.</td></tr>
+<tr><td><code>unstable</code>, <code>not-ready</code> ou <code>invalid</code></td><td>Zera a contagem e segue.</td></tr>
+<tr><td><code>negative</code> ou <code>overload</code></td><td>Para na hora e devolve. Esperar não resolve, o operador precisa agir.</td></tr>
+<tr><td><code>no-response</code> duas vezes seguidas</td><td>Para e devolve. Uma falta pode ser ruído, duas seguidas é balança desligada ou cabo solto.</td></tr>
+<tr><td>Acabou o <code>timeoutMs</code></td><td>Devolve a última leitura, seja qual for o <code>status</code>.</td></tr>
+<tr><td><code>signal</code> abortado ou <code>close()</code></td><td>Lança <code>CANCELLED</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout trap">
+  <span class="ico">⚠</span>
+  <div class="body">
+    <span class="t">Confira o status do que voltou</span>
+    <p>Quando o tempo acaba, a leitura devolvida pode ser <code>unstable</code> ou <code>ok</code> com 0 kg. O <code>readStable</code> não lança por isso. Só lance o item com <code>status === 'ok'</code> e peso maior que zero.</p>
+  </div>
+</div>
+
+<h2 id="why-equal">Por que leituras iguais e não média</h2>
+<p>Comparar o <code>kgText</code> garante que o peso lançado é um que a balança mostrou de verdade. Uma média de 1,240 e 1,260 dá 1,250, um número que o visor nunca exibiu e que o cliente não consegue conferir. Por isso o pacote nunca arredonda nem tira média.</p>
+</article>

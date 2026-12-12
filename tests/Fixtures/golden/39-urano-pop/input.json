@@ -1,0 +1,13 @@
+{
+  "Descricao": "USE-CB2 ('PESO L:') e USE-P2 ('kg')",
+  "Modelo": "balUranoPOP",
+  "SolicitarPeso": true,
+  "Respostas": [
+    "50 45 53 4F 20 4C 3A 20 20 31 2C 32 35 30 6B 67",
+    "50 45 53 4F 20 4C 3A 20 20 30 2C 30 30 30 6B 67",
+    "30 31 2E 32 35 30 20 6B 67 0D 0A",
+    "54 41 52 41 3A 20 30 2C 31 30 30 6B 67",
+    "4E 4E 4E 4E 4E 4E 20 6B 67",
+    "7A 7A"
+  ]
+}

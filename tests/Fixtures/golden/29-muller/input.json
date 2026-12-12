@@ -1,0 +1,12 @@
+{
+  "Descricao": "'+' e 7 caracteres, OnlyNumber quando não acaba em ETX",
+  "Modelo": "balMuller",
+  "SolicitarPeso": true,
+  "Respostas": [
+    "02 2B 30 31 2E 32 35 30 03",
+    "02 2B 30 30 31 2E 32 35 30 03",
+    "02 2B 30 30 2E 30 30 30 03",
+    "02 49 49 49 49 49 03",
+    "02 2D 30 31 2E 32 35 30 03"
+  ]
+}

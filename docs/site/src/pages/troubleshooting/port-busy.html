@@ -1,0 +1,26 @@
+<article>
+<h1>Porta ocupada</h1>
+<p class="subtitle"><code>PORT_BUSY</code>: outro programa está com a porta aberta.</p>
+
+<h2 id="cause">Por que acontece</h2>
+<p>Uma porta serial é de um programa só por vez. Os suspeitos de sempre:</p>
+<ul>
+<li>o PDV antigo ainda aberto, ou rodando como serviço,</li>
+<li>a demo do <code>cq-scale</code>, um monitor serial ou o programa do fabricante,</li>
+<li>uma segunda janela do próprio app.</li>
+</ul>
+<p>Feche o outro programa e tente de novo. A mensagem já diz isso ao operador.</p>
+
+<h2 id="same-app">Dentro do mesmo app</h2>
+<p>Duas sessões do <code>cq-scale</code> na mesma porta serial brigam. A primeira deixa a porta aberta até o <code>close()</code> e a segunda recebe <code>PORT_BUSY</code>. Use uma sessão só por balança e compartilhe ela. A fila por porta reveza as leituras dessa sessão (<code>read</code>, <code>readStable</code>, <code>watch</code>).</p>
+
+<h2 id="prevention">Como evitar</h2>
+<ul>
+<li>Não abra a porta no boot do app. Abra quando a tela de venda precisar.</li>
+<li>Chame <code>close()</code> ao sair da tela e ao fechar o app. Porta que fica aberta trava o próximo programa.</li>
+<li><code>listPorts()</code> não abre porta, pode chamar à vontade.</li>
+</ul>
+
+<h2 id="windows">No Windows</h2>
+<p>Às vezes o Windows responde a uma porta ocupada com um erro que não parece "em uso". Aí o pacote dá <code>PORT_NOT_FOUND</code>. Se a porta aparece no <code>listPorts()</code> e mesmo assim dá <code>PORT_NOT_FOUND</code>, procure outro programa usando ela.</p>
+</article>
