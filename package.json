@@ -29,6 +29,16 @@
         "default": "./dist/protocol.cjs"
       }
     },
+    "./web": {
+      "import": {
+        "types": "./dist/web.d.ts",
+        "default": "./dist/web.js"
+      },
+      "require": {
+        "types": "./dist/web.d.cts",
+        "default": "./dist/web.cjs"
+      }
+    },
     "./package.json": "./package.json"
   },
   "files": [

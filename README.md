@@ -27,6 +27,20 @@ A entrada completa (`cq-scale`) é para Node 20+ e o processo principal do Elect
 só interpreta os bytes e roda em qualquer JavaScript, inclusive no navegador.
 Veja a página **Entrada protocol** do guia.
 
+A entrada `cq-scale/web` é para o navegador (Chrome e Edge, Web Serial): a sessão completa (`readStable`, fila, Esc)
+com a porta que o app pediu ao usuário.
+
+```ts
+import { makeWebSerialScale } from 'cq-scale/web';
+
+const port = await navigator.serial.requestPort(); // precisa de clique do usuário
+const scale = makeWebSerialScale(port, { model: 'toledo' }); // serial = padrão do modelo, troque em `serial`
+const reading = await scale.readStable();
+```
+
+O navegador não tem paridade marca/espaço, 1,5 bit de parada nem XON/XOFF (`INVALID_CONFIG`) e só fala com porta serial
+(nada de `TCP:`). Porta presa por outro programa dá `PORT_BUSY`.
+
 ---
 
 ## Instalação
